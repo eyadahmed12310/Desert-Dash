@@ -1,85 +1,45 @@
-# 🏜️ Desert Dash
+# Desert Dash
 
-![HTML5](https://shields.io)
-![CSS3](https://shields.io)
-![JavaScript](https://shields.io)
-![Vercel](https://shields.io)
+An endless runner browser game with local/online co-op, AI opponents, dynamic biomes, weather effects, power-up boosts, and custom skins.
 
-An endless runner browser game set in a fast-paced desert environment. Dodge incoming obstacles, push your reflexes to the limit, and chase high scores right in your web browser—no downloads required.
+**Play Live:** https://vercel.app
 
----
+## Game Modes
 
-## 🎮 Live Demo
+* **Solo:** Standard endless run.
+* **Co-op:** Two players on the same keyboard.
+* **Online:** Create or join a room with a username and room code.
+* **AI:** Race against an AI opponent.
 
-👉 **[Play Desert Dash Here](https://vercel.app)** *(Update this link with your live Vercel URL)*
+## Controls
 
----
+| Action | Player 1 (Black) | Player 2 (Red) |
+| :--- | :--- | :--- |
+| **Jump** | `W` / `Space` | `Up Arrow` |
+| **Duck** | `S` | `Down Arrow` |
 
-## ✨ Features
+* **Pause / Resume:** `Esc`
+* **FPS Counter:** `F3`
+* **Touch / Mouse:** Tap or click to jump, hold to duck (on-screen buttons available on touch devices).
 
-* **Endless Runner Gameplay:** Fast-paced, continuous action that gradually increases in speed and difficulty.
-* **Responsive Controls:** Smooth keyboard inputs designed for quick reactions.
-* **High Score Tracking:** Automatically saves your best run so you can keep trying to beat your record.
-* **Zero Setup:** Runs directly in any modern desktop or mobile browser.
-* **Lightweight & Fast:** Built with pure web technologies for instant loading.
+## Boosts
 
----
+* `S` — Shield
+* `M` — Magnet
+* `T` — Slow time
+* `D` — Dash
 
-## 🕹️ Controls
+## Features
 
-| Action | Key(s) |
-| :--- | :--- |
-| **Jump** | `Space` / `Up Arrow` / `W` |
-| **Duck / Slide** | `Down Arrow` / `S` |
-| **Restart Game** | `Enter` / `R` (or click Restart) |
+* **Dynamic Biomes & Weather:** Progress through Dunes, Canyon, Oasis, Moonlit, Redwood, Crystal, and Salt Flats with Clear, Rain, and Thunderstorm conditions (or pick your own before starting).
+* **Skins & Customization:** Equip Classic Runner, Voxel Block Builder, or Sandguard Armor styles, or build a custom skin with custom suit colors, accents, and accessories (Visor, Crown, Antenna).
+* **Themes & Graphics:** Switch between 11 color themes, adjust graphics quality, toggle motion trails, sky details, high contrast, and reduced motion.
+* **Progression:** Earn coins by surviving, complete daily challenges, and unlock achievements.
 
----
+## Run Locally
 
-## 📂 Project Structure
-
-```text
-Desert-Dash/
-├── index.html      # Main game page and canvas setup
-├── style.css       # Layout, animations, and UI styling
-├── script.js       # Core game loop, physics, and collision logic
-├── assets/         # Sprites, backgrounds, and sound effects
-└── README.md       # Project documentation
-```
-
----
-
-## 🚀 Run Locally
-
-If you want to test or modify the game on your own machine:
-
-1. **Clone the repository:**
+1. Clone the repository:
    ```bash
    git clone https://github.com/eyadahmed12310/Desert-Dash.git
    ```
-2. **Navigate to the project folder:**
-   ```bash
-   cd Desert-Dash
-   ```
-3. **Launch the game:**
-   Open `index.html` in your preferred web browser, or run it using a local server (like the VS Code **Live Server** extension).
-
----
-
-## 🗺️ Future Roadmap
-
-- [ ] Add power-ups and collectible coins
-- [ ] Unlockable character skins
-- [ ] Mobile touch controls
-- [ ] Global leaderboard
-
----
-
-## 🤝 Contributing
-
-Ideas, bug reports, and pull requests are welcome! Feel free to fork the repo and submit your changes.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+2. Open `index.html` in a browser.
