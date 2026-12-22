@@ -1,0 +1,3828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desert Dash — Endless Runner</title>
+  <link rel="icon" type="image/svg+xml" href="desert-dash-icon.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #252521;
+      --muted: #7f7c70;
+      --paper: #f8f5ec;
+      --line: #d9d4c6;
+      --accent: #e85b3f;
+      --accent-dark: #b43b2b;
+      --page: #dce8e2;
+      --frame: rgba(248, 245, 236, .88);
+    }
+
+    body.theme-dark-cyan {
+      color-scheme: dark;
+      --ink: #edf7f6;
+      --muted: #a6c5c6;
+      --paper: #102b30;
+      --line: #31555a;
+      --accent: #19b9c3;
+      --accent-dark: #087c86;
+      --page: #081b20;
+      --frame: #102b30;
+    }
+
+    body.theme-dark-pink {
+      color-scheme: dark;
+      --ink: #fff0f6;
+      --muted: #d2aabb;
+      --paper: #321d2a;
+      --line: #674154;
+      --accent: #ed6ca5;
+      --accent-dark: #ac3d72;
+      --page: #1d1019;
+      --frame: #321d2a;
+    }
+
+    body.theme-sunset {
+      --ink: #3c211f;
+      --muted: #8d5a50;
+      --paper: #fff1dc;
+      --line: #e8ad7d;
+      --accent: #ef6c43;
+      --accent-dark: #ad4134;
+      --page: #f3c49a;
+      --frame: #ffe4c1;
+    }
+
+    body.theme-forest {
+      --ink: #17362c;
+      --muted: #557566;
+      --paper: #edf5e6;
+      --line: #aac39b;
+      --accent: #31875e;
+      --accent-dark: #20583f;
+      --page: #c9e0c2;
+      --frame: #e0edd7;
+    }
+
+    body.theme-ocean {
+      color-scheme: dark;
+      --ink: #e5f6ff;
+      --muted: #a4c9d8;
+      --paper: #12364a;
+      --line: #32627a;
+      --accent: #45c6df;
+      --accent-dark: #1687a3;
+      --page: #071d2b;
+      --frame: #103449;
+    }
+
+    body.theme-violet {
+      color-scheme: dark;
+      --ink: #f3edff;
+      --muted: #c1b2dc;
+      --paper: #302544;
+      --line: #594676;
+      --accent: #b48aff;
+      --accent-dark: #805ac4;
+      --page: #171225;
+      --frame: #28203b;
+    }
+
+    body.theme-rose-gold {
+      --ink: #40272a;
+      --muted: #88686a;
+      --paper: #fff5ed;
+      --line: #e5c4b8;
+      --accent: #c76f70;
+      --accent-dark: #9c4e5e;
+      --page: #f2ded7;
+      --frame: #f8ebe3;
+    }
+
+    body.theme-aurora {
+      color-scheme: dark;
+      --ink: #effff7;
+      --muted: #a9d6c5;
+      --paper: #12352f;
+      --line: #2f6657;
+      --accent: #55d6a5;
+      --accent-dark: #23876c;
+      --page: #071d20;
+      --frame: #10332f;
+    }
+
+    body.theme-volcanic {
+      color-scheme: dark;
+      --ink: #fff1e6;
+      --muted: #d3a18a;
+      --paper: #35201d;
+      --line: #754236;
+      --accent: #ff794e;
+      --accent-dark: #c4462d;
+      --page: #1c1112;
+      --frame: #38201c;
+    }
+
+    body.theme-arctic {
+      --ink: #183143;
+      --muted: #587487;
+      --paper: #f2faff;
+      --line: #b6d5e5;
+      --accent: #3a9dc4;
+      --accent-dark: #267293;
+      --page: #d5edf5;
+      --frame: #eaf8fc;
+    }
+
+    body.high-contrast { filter: contrast(1.18); }
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .shell {
+      width: min(100vw, 1120px);
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 8px 14px;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: .95;
+      letter-spacing: -.04em;
+    }
+
+    .instructions {
+      margin: 0;
+      max-width: 230px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: right;
+    }
+
+    .device-status {
+      display: block;
+      margin-top: 6px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .game-wrap {
+      position: relative;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--frame);
+      box-shadow: 0 24px 60px rgba(54, 72, 62, .18);
+      transition: box-shadow .28s ease, transform .28s ease;
+    }
+
+    .game-wrap:hover { box-shadow: 0 28px 68px rgba(54, 72, 62, .22); }
+
+    .game-wrap:fullscreen {
+      width: 100vw;
+      min-height: 100vh;
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      border: 0;
+      border-radius: 0;
+      background: var(--paper);
+    }
+
+    .game-wrap:fullscreen canvas {
+      height: min(calc(100vh - 170px), 760px);
+      min-height: 280px;
+    }
+
+    .game-wrap.canvas-only:fullscreen {
+      display: grid;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .game-wrap.canvas-only:fullscreen .stage {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .game-wrap.canvas-only:fullscreen canvas {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      min-height: 0;
+      border-radius: 0;
+    }
+
+    .game-wrap.canvas-only:fullscreen .hud,
+    .game-wrap.canvas-only:fullscreen .touch-controls,
+    .game-wrap.canvas-only:fullscreen .customization {
+      display: none;
+    }
+
+    .fullscreen-picker {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(20, 28, 27, .58);
+    }
+
+    .fullscreen-picker-card {
+      width: min(100%, 380px);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(20, 28, 27, .28);
+    }
+
+    .fullscreen-picker-card h2 { margin: 0; font-family: Georgia, serif; font-size: 28px; }
+    .fullscreen-picker-card p { margin: 8px 0 18px; color: var(--muted); font-size: 13px; }
+    .fullscreen-options { display: grid; gap: 9px; }
+    .fullscreen-option { display: grid; grid-template-columns: minmax(0, 1fr) 84px 16px; align-items: center; gap: 12px; text-align: left; }
+    .fullscreen-option small { display: block; margin-top: 3px; font-weight: 400; opacity: .85; }
+    .fullscreen-example { position: relative; display: block; height: 46px; overflow: hidden; border: 4px solid #f8f5ec; border-radius: 3px; background: #dce8e2; }
+    .fullscreen-example::before { position: absolute; inset: 4px 4px 5px; background: linear-gradient(#d5e4e0 0 42%, #f4e6ca 43% 72%, #d7a65a 73%); content: ''; }
+    .fullscreen-example::after { position: absolute; bottom: 8px; left: 18px; width: 7px; height: 11px; background: #282c2a; box-shadow: 30px -1px 0 -1px #a44332; content: ''; }
+    .fullscreen-example.canvas-only { border: 0; background: #f4dfb8; }
+    .fullscreen-example.canvas-only::before { inset: 0; background: linear-gradient(#d5e4e0 0 42%, #f4e6ca 43% 72%, #d7a65a 73%); }
+    .fullscreen-example.canvas-only::after { bottom: 10px; left: 28px; }
+    .fullscreen-cancel { width: 100%; margin-top: 12px; }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: min(54vh, 390px);
+      min-height: 280px;
+      border-radius: 3px;
+      background: #f8f5ec;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .stage {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .stage.is-shaking { animation: impact-shake .42s cubic-bezier(.36, .07, .19, .97) both; }
+    .stage.is-shaking::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 76%, rgba(255, 227, 163, .9), transparent 28%),
+        radial-gradient(circle at 68% 76%, rgba(255, 153, 111, .55), transparent 26%);
+      content: '';
+      pointer-events: none;
+      animation: impact-flash .42s ease-out both;
+    }
+
+    @keyframes impact-shake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-7px, 2px, 0) rotate(-.45deg); }
+      32% { transform: translate3d(6px, -2px, 0) rotate(.4deg); }
+      50% { transform: translate3d(-4px, 1px, 0) rotate(-.25deg); }
+      68% { transform: translate3d(3px, -1px, 0) rotate(.18deg); }
+      84% { transform: translate3d(-1px, 0, 0); }
+    }
+
+    @keyframes impact-flash {
+      from { opacity: .8; }
+      to { opacity: 0; }
+    }
+
+    .message { z-index: 2; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage.is-shaking,
+      .stage.is-shaking::after { animation: none; }
+    }
+
+    .canvas-duck-touch canvas { touch-action: none; }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 50px;
+      padding: 9px 4px 0;
+    }
+
+    .hud-actions { display: flex; gap: 8px; }
+
+    .touch-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .touch-controls.solo-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .control-button {
+      min-height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 4px 0 var(--accent-dark), inset 0 1px 0 rgba(255,255,255,.32);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .08s ease, box-shadow .08s ease, filter .08s ease;
+    }
+
+    .control-button:active,
+    .control-button.is-pressed { transform: translateY(3px) scale(.985); box-shadow: 0 1px 0 var(--accent-dark), inset 0 1px 0 rgba(255,255,255,.24); filter: brightness(1.08); }
+    .control-button.secondary { border-color: var(--line); background: linear-gradient(180deg, var(--paper), var(--line)); box-shadow: 0 4px 0 rgba(60, 70, 63, .38); color: var(--ink); }
+    .control-button.secondary:active,
+    .control-button.secondary.is-pressed { box-shadow: 0 1px 0 rgba(60, 70, 63, .38); }
+    .control-button.player-two { border-color: #7d3327; background: linear-gradient(180deg, #c55d48, #a44332); box-shadow: 0 4px 0 #7d3327; }
+    .control-button.player-two.secondary { background: linear-gradient(180deg, #fff2eb, #efd1c4); color: #512b24; }
+
+    .customization {
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding-top: 10px;
+    }
+
+    .tab-button {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+    }
+
+    .tab-button.active,
+    .tab-button:hover { background: var(--accent); color: white; }
+
+    .skin-balance { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .skin-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .skin-panel-header button { padding: 7px 10px; }
+    .skin-balance strong { color: var(--accent-dark); font-size: 18px; }
+    .skin-balance span { color: var(--muted); }
+    .skin-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .skin-card { display: grid; gap: 6px; padding: 9px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255, 255, 255, .28); }
+    .skin-card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .skin-card button { width: 100%; padding: 7px 8px; }
+    .skin-preview { position: relative; height: 34px; overflow: hidden; border-radius: 3px; background: linear-gradient(135deg, #d7e5df, #f4c98d); }
+    .skin-preview::before { content: ''; position: absolute; left: 50%; bottom: 4px; width: 22px; height: 22px; transform: translateX(-50%); border-radius: 5px 5px 3px 3px; background: var(--skin-suit); box-shadow: 0 -9px 0 -3px var(--skin-suit); }
+    .skin-preview::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 8px; height: 4px; transform: translateX(-50%); background: var(--skin-accent); }
+    .theme-preview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .theme-preview-card, .choice-card {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .theme-preview-card:hover, .choice-card:hover { background: var(--paper); transform: translateY(-1px); }
+    .theme-preview-card[aria-pressed="true"], .choice-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .theme-preview-shot { position: relative; display: block; height: 64px; overflow: hidden; border: 5px solid var(--shot-frame); border-radius: 4px; background: var(--shot-page); }
+    .theme-preview-shot::before { position: absolute; inset: 5px 5px 7px; border-radius: 2px; background: #f4dfb8; content: ''; }
+    .theme-preview-shot::after { position: absolute; top: 10px; left: 10px; width: 26%; height: 4px; border-radius: 3px; background: var(--shot-accent); box-shadow: 0 8px 0 var(--shot-line), 34px 8px 0 var(--shot-line); content: ''; }
+    .theme-preview-shot.normal { --shot-page: #dce8e2; --shot-frame: #f8f5ec; --shot-accent: #e85b3f; --shot-line: #d9d4c6; }
+    .theme-preview-shot.cyan { --shot-page: #081b20; --shot-frame: #102b30; --shot-accent: #19b9c3; --shot-line: #31555a; }
+    .theme-preview-shot.pink { --shot-page: #1d1019; --shot-frame: #321d2a; --shot-accent: #ed6ca5; --shot-line: #674154; }
+    .theme-preview-shot.sunset { --shot-page: #f3c49a; --shot-frame: #ffe4c1; --shot-accent: #ef6c43; --shot-line: #e8ad7d; }
+    .theme-preview-shot.forest { --shot-page: #c9e0c2; --shot-frame: #e0edd7; --shot-accent: #31875e; --shot-line: #aac39b; }
+    .theme-preview-shot.ocean { --shot-page: #071d2b; --shot-frame: #103449; --shot-accent: #45c6df; --shot-line: #32627a; }
+    .theme-preview-shot.violet { --shot-page: #171225; --shot-frame: #28203b; --shot-accent: #b48aff; --shot-line: #594676; }
+    .theme-preview-shot.rose-gold { --shot-page: #f2ded7; --shot-frame: #f8ebe3; --shot-accent: #c76f70; --shot-line: #e5c4b8; }
+    .theme-preview-shot.aurora { --shot-page: #071d20; --shot-frame: #10332f; --shot-accent: #55d6a5; --shot-line: #2f6657; }
+    .theme-preview-shot.volcanic { --shot-page: #1c1112; --shot-frame: #38201c; --shot-accent: #ff794e; --shot-line: #754236; }
+    .theme-preview-shot.arctic { --shot-page: #d5edf5; --shot-frame: #eaf8fc; --shot-accent: #3a9dc4; --shot-line: #b6d5e5; }
+    .choice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .choice-grid.biome-choices { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .choice-card { align-content: start; font-size: 10px; font-weight: 800; }
+    .example-image { position: relative; display: block; height: 48px; overflow: hidden; border-radius: 3px; background: var(--sky, linear-gradient(#acd9df, #f4dfb8)); }
+    .example-image::before { position: absolute; right: 12%; bottom: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--sun, #ffe9a8); content: ''; }
+    .example-image::after { position: absolute; right: -8%; bottom: -16px; left: -8%; height: 36px; border-radius: 50% 50% 0 0 / 42% 42% 0 0; background: var(--land, #d7a65a); content: ''; }
+    .example-image .example-hill { position: absolute; z-index: 1; bottom: -21px; left: -10%; width: 75%; height: 38px; border-radius: 50% 50% 0 0; background: var(--hill, #ba8747); }
+    .biome-canyon { --sky: linear-gradient(#edb08b, #d87a66); --sun: #fff0bd; --land: #a74e3d; --hill: #75453e; }
+    .biome-oasis { --sky: linear-gradient(#b9e6d7, #d2edc8); --sun: #fff5c2; --land: #44816a; --hill: #57966e; }
+    .biome-moonlit { --sky: linear-gradient(#1c2942, #514b59); --sun: #f8e8ae; --land: #657c88; --hill: #475b67; }
+    .biome-redwood { --sky: linear-gradient(#96c8bd, #e1d3a9); --sun: #ffe7a0; --land: #496a50; --hill: #304d42; }
+    .biome-crystal { --sky: linear-gradient(#b8d7f0, #e4d8f6); --sun: #fff7cc; --land: #788ab1; --hill: #58698e; }
+    .biome-salt { --sky: linear-gradient(#b5dce7, #f7efd9); --sun: #fff6cf; --land: #d8d1b9; --hill: #aeb8aa; }
+    .biome-auto { --sky: linear-gradient(90deg, #f3d19c, #cce8cd, #35475b); --sun: #fff5c2; --land: #c79258; --hill: #56806c; }
+    .weather-clear { --sky: linear-gradient(#8ed4ef, #f5e6bf); --sun: #fff078; --land: #d7a65a; --hill: #c38d4c; }
+    .weather-rain { --sky: repeating-linear-gradient(110deg, transparent 0 13px, rgba(255,255,255,.55) 14px 15px), linear-gradient(#879fad, #ccd5ce); --sun: transparent; --land: #938567; --hill: #747967; }
+    .weather-thunderstorm { --sky: linear-gradient(#39404f, #73747a); --sun: #ffed9c; --land: #76604e; --hill: #534b4b; }
+    .weather-thunderstorm .example-hill::after { position: absolute; top: 0; left: 70%; width: 8px; height: 17px; background: #fff0a5; clip-path: polygon(56% 0, 100% 0, 60% 48%, 100% 48%, 0 100%, 39% 57%, 0 57%); content: ''; }
+    .skin-creator { display: grid; gap: 9px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .skin-creator-controls { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .skin-creator-controls label { display: flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 800; }
+    .skin-creator-controls input[type="color"] { width: 34px; height: 28px; padding: 1px; border: 1px solid var(--line); background: var(--paper); }
+    .skin-creator-controls select { padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+
+    .tab-panel {
+      display: grid;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 2px 2px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .control-list { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); font-weight: 800; }
+    .setting-row select { min-width: 150px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+    .setting-row input { accent-color: var(--accent); }
+
+    @media (pointer: coarse) {
+      .touch-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .touch-controls.solo-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-button { min-height: 64px; font-size: 15px; }
+    }
+
+    .setting-row input[type="text"] {
+      min-width: 150px;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .secondary {
+      border-color: #777e70;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .secondary:hover { background: var(--line); }
+
+    .stats { display: flex; gap: 18px; }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    #pace { font-size: 13px; white-space: nowrap; }
+
+    button {
+      border: 1px solid var(--accent-dark);
+      border-radius: 4px;
+      padding: 9px 14px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #f1b14b; outline-offset: 3px; }
+
+    .message {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .message-card {
+      max-width: 280px;
+      padding: 17px 22px;
+      border: 1px solid rgba(67, 77, 68, .24);
+      border-radius: 6px;
+      background: rgba(248, 245, 236, .92);
+      color: #252521;
+      box-shadow: 0 10px 30px rgba(54, 72, 62, .09);
+      backdrop-filter: blur(6px);
+      animation: message-arrive .55s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    @keyframes message-arrive {
+      from { opacity: 0; transform: translateY(12px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .message-card strong {
+      display: block;
+      color: #252521;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: -.03em;
+    }
+
+    .message-card span {
+      display: block;
+      margin-top: 5px;
+      color: #68675e;
+      font-size: 12px;
+    }
+
+    .hidden { display: none; }
+
+    .world-picker {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(20, 28, 27, .7);
+    }
+
+    .world-picker.hidden { display: none; }
+
+    .world-picker-card {
+      display: grid;
+      gap: 12px;
+      width: min(100%, 560px);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(20, 28, 27, .28);
+    }
+
+    .world-picker-card h2 { margin: 0; font: 800 28px Georgia, serif; }
+    .world-picker-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .world-picker-card label { display: grid; gap: 5px; font-size: 12px; font-weight: 800; }
+    .world-picker-card select { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+
+    .pc-device .touch-controls { display: none; }
+
+    .landscape-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 28px;
+      background: var(--page);
+      color: var(--ink);
+      text-align: center;
+    }
+    .landscape-gate.visible { display: grid; }
+    .landscape-gate-card { display: grid; justify-items: center; gap: 12px; max-width: 320px; }
+    .landscape-gate-icon { font-size: 54px; line-height: 1; }
+    .landscape-gate-card strong { font: 800 25px Georgia, serif; }
+    .landscape-gate-card span:last-child { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    @media (orientation: portrait) and (pointer: coarse) {
+      .landscape-gate { display: grid; }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      .shell { padding: 16px; }
+      .topbar { margin-inline: 4px; }
+      .hud { align-items: start; flex-wrap: wrap; }
+      .hud-actions { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+      canvas { height: min(52vh, 420px); }
+    }
+
+    @media (max-width: 600px) {
+      .shell { padding: 8px; }
+      .topbar { align-items: center; margin: 0 4px 10px; }
+      .instructions { max-width: 150px; font-size: 11px; }
+      .game-wrap { padding: 6px; }
+      canvas { height: min(45vh, 390px); min-height: 230px; }
+      .message { inset: 0; }
+      .hud { padding-top: 7px; }
+      .hud { align-items: stretch; flex-direction: column; }
+      .hud-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hud-actions button { min-height: 42px; padding-inline: 8px; }
+      .stats { justify-content: space-between; gap: 8px; }
+      .stat-value { font-size: 16px; }
+      .setting-row { align-items: start; }
+      .setting-row button, .setting-row select { max-width: 48%; }
+      .choice-grid.biome-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .theme-preview-shot { height: 52px; }
+      .theme-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (orientation: portrait) and (max-width: 600px) {
+      .topbar { align-items: start; }
+      .instructions { max-width: 142px; }
+      canvas { height: min(42vh, 350px); min-height: 220px; }
+      .stats { flex-wrap: wrap; }
+      .stat-value { font-size: 15px; }
+      .touch-controls { gap: 6px; }
+      .control-button { min-height: 44px; padding: 7px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Endless runner / 01</p>
+        <h1>Desert Dash</h1>
+      </div>
+      <p class="instructions">Black: W jump / S duck.<br>Red: Up jump / Down duck.<span id="device-status" class="device-status"></span></p>
+    </header>
+
+    <section class="game-wrap" aria-label="Desert Dash game">
+      <div class="stage">
+        <canvas id="game" aria-label="Game canvas"></canvas>
+        <div id="message" class="message">
+          <div class="message-card">
+            <strong>Ready to run?</strong>
+            <span>Press Space, tap, or click to start</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stats">
+          <div><span class="stat-label">Score</span><span id="score" class="stat-value">00000</span></div>
+          <div><span class="stat-label">Best</span><span id="best" class="stat-value">00000</span></div>
+          <div><span class="stat-label">Pace</span><span id="pace" class="stat-value">1.0x</span></div>
+          <div><span class="stat-label">Streak</span><span id="streak" class="stat-value">0</span></div>
+          <div><span class="stat-label">Close calls</span><span id="near-misses" class="stat-value">0</span></div>
+          <div><span class="stat-label">Coins</span><span id="coins" class="stat-value">0</span></div>
+          <div><span class="stat-label">Biome</span><span id="biome" class="stat-value">Dunes</span></div>
+          <div><span class="stat-label">Boost</span><span id="boost" class="stat-value">—</span></div>
+        </div>
+        <div class="hud-actions">
+          <button id="mode" class="secondary" type="button">Co-op</button>
+          <button id="online" class="secondary" type="button">Online</button>
+          <button id="ai-mode" class="secondary" type="button">AI: Easy</button>
+          <button id="pause" class="secondary" type="button" aria-pressed="false">Pause (Esc)</button>
+          <button id="fullscreen" class="secondary" type="button" aria-pressed="false">Full screen</button>
+          <button id="restart" type="button">Restart run</button>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <button id="p1-jump" class="control-button" type="button">P1 Jump</button>
+        <button id="p1-duck" class="control-button secondary" type="button">P1 Duck</button>
+        <button id="p2-jump" class="control-button player-two" type="button">P2 Jump</button>
+        <button id="p2-duck" class="control-button secondary player-two" type="button">P2 Duck</button>
+      </div>
+      <div class="customization" aria-label="Controls and settings">
+        <div class="tabs" role="tablist">
+          <button id="controls-tab" class="tab-button active" type="button" role="tab" aria-selected="true">Controls</button>
+          <button id="settings-tab" class="tab-button" type="button" role="tab" aria-selected="false">Settings</button>
+          <button id="skins-tab" class="tab-button" type="button" role="tab" aria-selected="false">Skins</button>
+          <button id="challenges-tab" class="tab-button" type="button" role="tab" aria-selected="false">Challenges</button>
+        </div>
+        <section id="controls-panel" class="tab-panel" role="tabpanel">
+          <div class="control-list">
+            <span>Black: W / Space jump, S duck</span>
+            <span>Red: Up jump, Down duck</span>
+            <span>Escape pauses or resumes. Boosts: S shield, M magnet, T slow time, D dash.</span>
+            <span>New biomes appear as your score grows. Check Challenges for rewards.</span>
+            <span id="touch-note">Touch buttons are shown above on touch devices.</span>
+            <span>Press F3 to show or hide the live FPS counter.</span>
+          </div>
+          <label class="setting-row">Tap the game to
+            <select id="touch-action">
+              <option value="jump">Jump</option>
+              <option value="duck">Hold to duck</option>
+            </select>
+          </label>
+        </section>
+        <section id="challenges-panel" class="tab-panel hidden" role="tabpanel">
+          <strong>Daily challenge</strong>
+          <span id="daily-challenge">Survive for 60 seconds today to earn 50 coins.</span>
+          <strong>Achievements</strong>
+          <div id="achievements-list" class="control-list"></div>
+        </section>
+        <section id="settings-panel" class="tab-panel hidden" role="tabpanel">
+          <label class="setting-row">Theme
+            <select id="theme-select">
+              <option value="normal">Normal</option>
+              <option value="dark-cyan">Dark Cyan</option>
+              <option value="dark-pink">Dark Pink</option>
+              <option value="sunset">Desert Sunset</option>
+              <option value="forest">Forest Emerald</option>
+              <option value="ocean">Ocean Blue</option>
+              <option value="violet">Midnight Violet</option>
+              <option value="rose-gold">Rose Gold</option>
+              <option value="aurora">Aurora</option>
+              <option value="volcanic">Volcanic Ember</option>
+              <option value="arctic">Arctic Glow</option>
+            </select>
+          </label>
+          <div class="theme-preview-grid" role="group" aria-label="Theme visual previews">
+            <button class="theme-preview-card" data-theme-preview="normal" type="button" aria-pressed="true"><span class="theme-preview-shot normal" aria-hidden="true"></span><span>Normal</span></button>
+            <button class="theme-preview-card" data-theme-preview="dark-cyan" type="button" aria-pressed="false"><span class="theme-preview-shot cyan" aria-hidden="true"></span><span>Dark Cyan</span></button>
+            <button class="theme-preview-card" data-theme-preview="dark-pink" type="button" aria-pressed="false"><span class="theme-preview-shot pink" aria-hidden="true"></span><span>Dark Pink</span></button>
+            <button class="theme-preview-card" data-theme-preview="sunset" type="button" aria-pressed="false"><span class="theme-preview-shot sunset" aria-hidden="true"></span><span>Desert Sunset</span></button>
+            <button class="theme-preview-card" data-theme-preview="forest" type="button" aria-pressed="false"><span class="theme-preview-shot forest" aria-hidden="true"></span><span>Forest Emerald</span></button>
+            <button class="theme-preview-card" data-theme-preview="ocean" type="button" aria-pressed="false"><span class="theme-preview-shot ocean" aria-hidden="true"></span><span>Ocean Blue</span></button>
+            <button class="theme-preview-card" data-theme-preview="violet" type="button" aria-pressed="false"><span class="theme-preview-shot violet" aria-hidden="true"></span><span>Midnight Violet</span></button>
+            <button class="theme-preview-card" data-theme-preview="rose-gold" type="button" aria-pressed="false"><span class="theme-preview-shot rose-gold" aria-hidden="true"></span><span>Rose Gold</span></button>
+            <button class="theme-preview-card" data-theme-preview="aurora" type="button" aria-pressed="false"><span class="theme-preview-shot aurora" aria-hidden="true"></span><span>Aurora</span></button>
+            <button class="theme-preview-card" data-theme-preview="volcanic" type="button" aria-pressed="false"><span class="theme-preview-shot volcanic" aria-hidden="true"></span><span>Volcanic Ember</span></button>
+            <button class="theme-preview-card" data-theme-preview="arctic" type="button" aria-pressed="false"><span class="theme-preview-shot arctic" aria-hidden="true"></span><span>Arctic Glow</span></button>
+          </div>
+          <label class="setting-row">High contrast <input id="contrast-toggle" type="checkbox"></label>
+          <label class="setting-row">Reduced motion <input id="motion-toggle" type="checkbox"></label>
+          <label class="setting-row">Motion trails <input id="motion-blur-toggle" type="checkbox" checked></label>
+          <label class="setting-row">Player 1 style
+            <select id="player-style">
+              <option value="runner">Classic Runner</option>
+              <option value="blocky">Voxel Block Builder</option>
+              <option value="armored">Sandguard Armor</option>
+            </select>
+          </label>
+          <label class="setting-row">Player 2 style
+            <select id="player-2-style">
+              <option value="runner">Classic Runner</option>
+              <option value="blocky">Voxel Block Builder</option>
+              <option value="armored">Sandguard Armor</option>
+            </select>
+          </label>
+          <label class="setting-row">Graphics quality
+            <select id="graphics-quality">
+              <option value="auto">Auto</option>
+              <option value="performance">Performance</option>
+              <option value="balanced">Balanced</option>
+              <option value="high">High quality</option>
+            </select>
+          </label>
+          <label class="setting-row">Sky details <input id="sky-details-toggle" type="checkbox" checked></label>
+          <label class="setting-row">In-game photo backdrops <input id="scene-photos-toggle" type="checkbox" checked></label>
+          <label class="setting-row">Desert scenery <button id="scenery-toggle" class="secondary" type="button">Remove scenery</button></label>
+          <label class="setting-row">Cheater scare audio <input id="scare-audio-toggle" type="checkbox" checked></label>
+          <label class="setting-row">Scare volume <input id="scare-volume" type="range" min="0" max="0.12" step="0.01" value="0.08"></label>
+          <label class="setting-row">Game sounds <input id="game-sounds-toggle" type="checkbox" checked></label>
+          <label class="setting-row">Sound volume <input id="game-sound-volume" type="range" min="0" max="0.5" step="0.01" value="0.18"></label>
+        </section>
+        <section id="online-panel" class="tab-panel hidden" role="tabpanel">
+          <label class="setting-row">Username <input id="username" type="text" maxlength="16" minlength="3" pattern="[A-Za-z0-9]+" placeholder="Runner" autocomplete="nickname" title="Use 3-16 English letters or numbers only"></label>
+          <label class="setting-row">Room code <input id="room-code" maxlength="6" placeholder="ABC123" autocomplete="off"></label>
+          <div class="hud-actions">
+            <button id="create-room" type="button">Create room</button>
+            <button id="join-room" class="secondary" type="button">Join room</button>
+            <button id="leave-room" class="secondary" type="button">Leave room</button>
+          </div>
+          <span id="online-status">Offline</span>
+        </section>
+        <section id="skins-panel" class="tab-panel hidden" role="tabpanel">
+          <div class="skin-panel-header"><div class="skin-balance"><strong><span id="skin-coins">0</span> coins</strong><span>Earn 1 coin every second you survive.</span></div><button id="close-skins" class="secondary" type="button">Close skins</button></div>
+          <label class="setting-row">Equip skin for
+            <select id="skin-player">
+              <option value="player1">Player 1</option>
+              <option value="player2">Player 2</option>
+            </select>
+          </label>
+          <div id="skin-list" class="skin-list"></div>
+          <div class="skin-creator">
+            <strong>Create your skin</strong>
+            <div class="skin-creator-controls">
+              <label>Suit <input id="custom-suit" type="color" value="#e85b3f"></label>
+              <label>Accent <input id="custom-accent" type="color" value="#f4b342"></label>
+              <label>Accessory
+                <select id="custom-accessory">
+                  <option value="none">None</option>
+                  <option value="visor">Visor</option>
+                  <option value="crown">Crown</option>
+                  <option value="antenna">Antenna</option>
+                </select>
+              </label>
+            </div>
+            <button id="save-custom-skin" type="button">Save custom skin</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="landscape-gate" role="status" aria-live="polite">
+    <div class="landscape-gate-card">
+      <span class="landscape-gate-icon" aria-hidden="true">↻</span>
+      <strong>Rotate your device</strong>
+      <span>Desert Dash is landscape-only. Turn your phone or tablet sideways to play.</span>
+    </div>
+  </div>
+
+  <div id="fullscreen-picker" class="fullscreen-picker hidden" role="dialog" aria-modal="true" aria-labelledby="fullscreen-picker-title">
+    <div class="fullscreen-picker-card">
+      <h2 id="fullscreen-picker-title">Choose fullscreen mode</h2>
+      <p>Pick how much of the game you want to keep visible.</p>
+      <div class="fullscreen-options">
+        <button class="fullscreen-option" data-fullscreen-mode="standard" type="button">
+          <span>Game + controls<small>Keep the HUD, touch buttons, and settings.</small></span>
+          <span class="fullscreen-example" aria-hidden="true"></span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button class="fullscreen-option" data-fullscreen-mode="canvas" type="button">
+          <span>Canvas only<small>Fill the entire screen with the action.</small></span>
+          <span class="fullscreen-example canvas-only" aria-hidden="true"></span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+      <button id="fullscreen-cancel" class="fullscreen-cancel secondary" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div id="world-picker" class="world-picker hidden" role="dialog" aria-modal="true" aria-labelledby="world-picker-title">
+    <div class="world-picker-card">
+      <h2 id="world-picker-title">Choose your run</h2>
+      <p>Pick a biome or let it change as you run. Rain and storms include ambient effects.</p>
+      <div class="choice-grid biome-choices" role="group" aria-label="Biome examples">
+        <button class="choice-card" data-biome-preview="auto" type="button" aria-pressed="true"><span class="example-image biome-auto" aria-hidden="true"><span class="example-hill"></span></span><span>Auto</span></button>
+        <button class="choice-card" data-biome-preview="Dunes" type="button" aria-pressed="false"><span class="example-image" aria-hidden="true"><span class="example-hill"></span></span><span>Dunes</span></button>
+        <button class="choice-card" data-biome-preview="Canyon" type="button" aria-pressed="false"><span class="example-image biome-canyon" aria-hidden="true"><span class="example-hill"></span></span><span>Canyon</span></button>
+        <button class="choice-card" data-biome-preview="Oasis" type="button" aria-pressed="false"><span class="example-image biome-oasis" aria-hidden="true"><span class="example-hill"></span></span><span>Oasis</span></button>
+        <button class="choice-card" data-biome-preview="Moonlit" type="button" aria-pressed="false"><span class="example-image biome-moonlit" aria-hidden="true"><span class="example-hill"></span></span><span>Moonlit</span></button>
+        <button class="choice-card" data-biome-preview="Redwood" type="button" aria-pressed="false"><span class="example-image biome-redwood" aria-hidden="true"><span class="example-hill"></span></span><span>Redwood</span></button>
+        <button class="choice-card" data-biome-preview="Crystal" type="button" aria-pressed="false"><span class="example-image biome-crystal" aria-hidden="true"><span class="example-hill"></span></span><span>Crystal</span></button>
+        <button class="choice-card" data-biome-preview="Salt Flats" type="button" aria-pressed="false"><span class="example-image biome-salt" aria-hidden="true"><span class="example-hill"></span></span><span>Salt Flats</span></button>
+      </div>
+      <label>Biome
+        <select id="biome-select">
+          <option value="auto">Auto change</option>
+          <option value="Dunes">Dunes</option>
+          <option value="Canyon">Canyon</option>
+          <option value="Oasis">Oasis</option>
+          <option value="Moonlit">Moonlit</option>
+          <option value="Redwood">Redwood</option>
+          <option value="Crystal">Crystal</option>
+          <option value="Salt Flats">Salt Flats</option>
+        </select>
+      </label>
+      <div class="choice-grid" role="group" aria-label="Weather examples">
+        <button class="choice-card" data-weather-preview="auto" type="button" aria-pressed="true"><span class="example-image biome-auto" aria-hidden="true"><span class="example-hill"></span></span><span>Auto</span></button>
+        <button class="choice-card" data-weather-preview="clear" type="button" aria-pressed="false"><span class="example-image weather-clear" aria-hidden="true"><span class="example-hill"></span></span><span>Clear</span></button>
+        <button class="choice-card" data-weather-preview="rain" type="button" aria-pressed="false"><span class="example-image weather-rain" aria-hidden="true"><span class="example-hill"></span></span><span>Rain</span></button>
+        <button class="choice-card" data-weather-preview="thunderstorm" type="button" aria-pressed="false"><span class="example-image weather-thunderstorm" aria-hidden="true"><span class="example-hill"></span></span><span>Storm</span></button>
+      </div>
+      <label>Weather
+        <select id="weather-select">
+          <option value="auto">Auto weather</option>
+          <option value="clear">Clear</option>
+          <option value="rain">Rain</option>
+          <option value="thunderstorm">Thunderstorm</option>
+        </select>
+      </label>
+      <button id="start-run" type="button">Start running</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    const canvas = document.getElementById('game');
+    const context = canvas.getContext('2d');
+    const gameStage = document.querySelector('.stage');
+    gameStage.addEventListener('animationend', event => {
+      if (event.animationName === 'impact-shake') gameStage.classList.remove('is-shaking');
+    });
+    const landscapeGate = document.querySelector('.landscape-gate');
+    const scoreElement = document.getElementById('score');
+    const bestElement = document.getElementById('best');
+    const paceElement = document.getElementById('pace');
+    const streakElement = document.getElementById('streak');
+    const nearMissesElement = document.getElementById('near-misses');
+    const coinsElement = document.getElementById('coins');
+    const biomeElement = document.getElementById('biome');
+    const boostElement = document.getElementById('boost');
+    const message = document.getElementById('message');
+    const messageTitle = message.querySelector('strong');
+    const messageHint = message.querySelector('span');
+    const restartButton = document.getElementById('restart');
+    const pauseButton = document.getElementById('pause');
+    const modeButton = document.getElementById('mode');
+    const onlineButton = document.getElementById('online');
+    const aiModeButton = document.getElementById('ai-mode');
+    const fullscreenButton = document.getElementById('fullscreen');
+    const fullscreenPicker = document.getElementById('fullscreen-picker');
+    const worldPicker = document.getElementById('world-picker');
+    const biomeSelect = document.getElementById('biome-select');
+    const weatherSelect = document.getElementById('weather-select');
+    const biomePreviewButtons = document.querySelectorAll('[data-biome-preview]');
+    const weatherPreviewButtons = document.querySelectorAll('[data-weather-preview]');
+    const startRunButton = document.getElementById('start-run');
+    const fullscreenCancel = document.getElementById('fullscreen-cancel');
+    const deviceStatus = document.getElementById('device-status');
+    const controlsTab = document.getElementById('controls-tab');
+    const settingsTab = document.getElementById('settings-tab');
+    const skinsTab = document.getElementById('skins-tab');
+    const challengesTab = document.getElementById('challenges-tab');
+    const controlsPanel = document.getElementById('controls-panel');
+    const settingsPanel = document.getElementById('settings-panel');
+    const skinsPanel = document.getElementById('skins-panel');
+    const challengesPanel = document.getElementById('challenges-panel');
+    const dailyChallengeElement = document.getElementById('daily-challenge');
+    const achievementsList = document.getElementById('achievements-list');
+    const skinCoinsElement = document.getElementById('skin-coins');
+    const skinList = document.getElementById('skin-list');
+    const skinPlayerSelect = document.getElementById('skin-player');
+    const customSuit = document.getElementById('custom-suit');
+    const customAccent = document.getElementById('custom-accent');
+    const customAccessory = document.getElementById('custom-accessory');
+    const saveCustomSkinButton = document.getElementById('save-custom-skin');
+    const closeSkinsButton = document.getElementById('close-skins');
+    const onlinePanel = document.getElementById('online-panel');
+    const roomCodeInput = document.getElementById('room-code');
+    const usernameInput = document.getElementById('username');
+    const createRoomButton = document.getElementById('create-room');
+    const joinRoomButton = document.getElementById('join-room');
+    const onlineStatus = document.getElementById('online-status');
+    const leaveRoomButton = document.getElementById('leave-room');
+    const themeSelect = document.getElementById('theme-select');
+    const themePreviewButtons = document.querySelectorAll('[data-theme-preview]');
+    const contrastToggle = document.getElementById('contrast-toggle');
+    const motionToggle = document.getElementById('motion-toggle');
+    const motionBlurToggle = document.getElementById('motion-blur-toggle');
+    const playerStyleSelect = document.getElementById('player-style');
+    const playerTwoStyleSelect = document.getElementById('player-2-style');
+    const touchActionSelect = document.getElementById('touch-action');
+    const graphicsQualitySelect = document.getElementById('graphics-quality');
+    const skyDetailsToggle = document.getElementById('sky-details-toggle');
+    const scenePhotosToggle = document.getElementById('scene-photos-toggle');
+    const sceneryToggle = document.getElementById('scenery-toggle');
+    const scareAudioToggle = document.getElementById('scare-audio-toggle');
+    const scareVolume = document.getElementById('scare-volume');
+    const gameSoundsToggle = document.getElementById('game-sounds-toggle');
+    const gameSoundVolume = document.getElementById('game-sound-volume');
+    function syncPreviewButtons(buttons, attribute, value) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute(attribute) === value)));
+    }
+
+    const touchControls = document.querySelector('.touch-controls');
+    const p2JumpButton = document.getElementById('p2-jump');
+    const p2DuckButton = document.getElementById('p2-duck');
+    const gameWrap = document.querySelector('.game-wrap');
+    const storedUsername = localStorage.getItem('desert-dash-username') || '';
+
+    function updateFullscreenButton() {
+      const isFullscreen = document.fullscreenElement === gameWrap;
+      fullscreenButton.textContent = isFullscreen ? 'Exit full screen' : 'Full screen';
+      fullscreenButton.setAttribute('aria-pressed', String(isFullscreen));
+    }
+
+    function showFullscreenPicker() {
+      fullscreenPicker.classList.remove('hidden');
+    }
+
+    function hideFullscreenPicker() {
+      fullscreenPicker.classList.add('hidden');
+    }
+
+    async function enterFullscreen(mode) {
+      await gameWrap.requestFullscreen();
+      gameWrap.classList.toggle('canvas-only', mode === 'canvas');
+      hideFullscreenPicker();
+      requestAnimationFrame(resize);
+    }
+
+    fullscreenButton.addEventListener('click', () => {
+      if (document.fullscreenElement === gameWrap) {
+        document.exitFullscreen().catch(() => updateFullscreenButton());
+      } else {
+        showFullscreenPicker();
+      }
+    });
+    fullscreenPicker.querySelectorAll('[data-fullscreen-mode]').forEach(option => {
+      option.addEventListener('click', () => {
+        enterFullscreen(option.dataset.fullscreenMode).catch(error => {
+          gameWrap.classList.remove('canvas-only');
+          showFullscreenPicker();
+          console.warn('Fullscreen could not be entered:', error);
+          updateFullscreenButton();
+        });
+      });
+    });
+    fullscreenCancel.addEventListener('click', hideFullscreenPicker);
+    fullscreenPicker.addEventListener('click', event => {
+      if (event.target === fullscreenPicker) hideFullscreenPicker();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      updateFullscreenButton();
+      if (!document.fullscreenElement) {
+        gameWrap.classList.remove('canvas-only');
+        hideFullscreenPicker();
+      }
+      requestAnimationFrame(resize);
+    });
+    if (!document.fullscreenEnabled) fullscreenButton.classList.add('hidden');
+
+    function updateTouchControls() {
+      const showPlayerTwo = state.coop && !state.ai && !state.online;
+      p2JumpButton.classList.toggle('hidden', !showPlayerTwo);
+      p2DuckButton.classList.toggle('hidden', !showPlayerTwo);
+      touchControls.classList.toggle('solo-controls', !showPlayerTwo);
+      document.getElementById('p1-jump').textContent = state.online && state.networkPlayer === 2 ? 'P2 Jump' : 'P1 Jump';
+      document.getElementById('p1-duck').textContent = state.online && state.networkPlayer === 2 ? 'P2 Duck' : 'P1 Duck';
+    }
+
+    function detectDevice() {
+      const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches;
+      let deviceName = 'PC';
+      if (hasTouch) deviceName = window.innerWidth <= 600 ? 'Phone / touch' : 'Tablet / touch';
+      document.body.classList.toggle('pc-device', deviceName === 'PC');
+      deviceStatus.textContent = `Detected: ${deviceName}`;
+    }
+
+    const state = {
+      active: false,
+      gameOver: false,
+      paused: false,
+      worldConfigured: false,
+      biomeChoice: 'auto',
+      weatherChoice: 'auto',
+      biomeTransitionTimer: 0,
+      biomeTransitionFrom: '',
+      biomeTransitionName: '',
+      lastBiome: '',
+      milestoneTimer: 0,
+      milestoneScore: 0,
+      nextMilestone: 500,
+      lightningTimer: 0,
+      lightningFlash: 0,
+      score: 0,
+      best: Number(localStorage.getItem('desert-dash-best') || 0),
+      speed: 360,
+      elapsed: 0,
+      spawnTimer: 1.15,
+      opponentSpawnTimer: 1.6,
+      starSpawnTimer: 2.8,
+      coop: true,
+      ai: false,
+      online: false,
+      networkPlayer: 1,
+      aiDifficulty: 0,
+      aiThinkTimer: 0,
+      cheaterTimer: 0,
+      glitchTimer: 0,
+      scareTimer: 0,
+      playerSpeedBonus: 0,
+      opponentSpeedBonus: 0,
+      streak: 0,
+      streakPulse: 0,
+      nearMissCount: 0,
+      nearMissCombo: 0,
+      nearMissTimer: 0,
+      nearMissPulse: 0,
+      coins: Number(localStorage.getItem('desert-dash-coins') || 0),
+      coinTimer: 0,
+      powerupTimer: 10,
+      shieldTimer: 0,
+      magnetTimer: 0,
+      slowTimer: 0,
+      dashTimer: 0,
+      selectedSkin: localStorage.getItem('desert-dash-skin-p1') || localStorage.getItem('desert-dash-skin') || 'rookie',
+      selectedSkin2: localStorage.getItem('desert-dash-skin-p2') || 'trailblazer',
+      skyDetails: true,
+      scenePhotos: true,
+      scenery: true,
+      scareAudioEnabled: true,
+      scareVolume: .08,
+      gameSoundsEnabled: true,
+      gameSoundVolume: .18,
+      graphicsQuality: 'auto',
+      motionBlur: true,
+      showFps: false,
+      fps: 0,
+      fpsElapsed: 0,
+      fpsFrames: 0,
+      playerStyle: 'blocky',
+      playerTwoStyle: 'blocky',
+      touchAction: 'jump',
+      qualityScale: 1,
+      frameSampleTime: 0,
+      frameSampleCount: 0,
+      lastCanvasDraw: 0,
+      cachedBackground: null,
+      reducedMotion: false,
+      groundOffset: 0,
+      lastTime: 0,
+      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      width: 0,
+      height: 0
+    };
+
+    const builtInSkins = [
+      { id: 'rookie', name: 'Rookie', cost: 0, suit: '#252521', accent: '#f8f5ec', accessory: 'none' },
+      { id: 'trailblazer', name: 'Trailblazer', cost: 0, suit: '#a44332', accent: '#f8f5ec', accessory: 'none' },
+      { id: 'sunset', name: 'Sunset', cost: 25, suit: '#e85b3f', accent: '#f4b342', accessory: 'visor' },
+      { id: 'cactus', name: 'Cactus', cost: 50, suit: '#39715b', accent: '#f6d77a', accessory: 'crown' },
+      { id: 'neon', name: 'Neon Runner', cost: 100, suit: '#3438a5', accent: '#54f0d0', accessory: 'antenna' },
+      { id: 'dunefox', name: 'Dune Fox', cost: 125, suit: '#c96b3b', accent: '#ffe1a8', accessory: 'visor' },
+      { id: 'tidewalker', name: 'Tide Walker', cost: 150, suit: '#176b87', accent: '#b8f2e6', accessory: 'none' },
+      { id: 'orchid', name: 'Orchid', cost: 175, suit: '#8c4f9e', accent: '#f5b7e1', accessory: 'crown' },
+      { id: 'limewire', name: 'Limewire', cost: 200, suit: '#6d9b32', accent: '#e8ff91', accessory: 'antenna' },
+      { id: 'coralreef', name: 'Coral Reef', cost: 225, suit: '#df6f64', accent: '#8fe3d0', accessory: 'visor' },
+      { id: 'glacier', name: 'Glacier', cost: 250, suit: '#6ca9c5', accent: '#eefaff', accessory: 'none' },
+      { id: 'magma', name: 'Magma', cost: 275, suit: '#9e3228', accent: '#ffc247', accessory: 'crown' },
+      { id: 'deepsea', name: 'Deep Sea', cost: 300, suit: '#174c70', accent: '#70d7e8', accessory: 'antenna' },
+      { id: 'lavender', name: 'Lavender', cost: 325, suit: '#8574b5', accent: '#f1e1ff', accessory: 'visor' },
+      { id: 'mintleaf', name: 'Mint Leaf', cost: 350, suit: '#4f9b7d', accent: '#d8ffcf', accessory: 'none' },
+      { id: 'honeygold', name: 'Honey Gold', cost: 375, suit: '#d59624', accent: '#fff0a6', accessory: 'crown' },
+      { id: 'ruby', name: 'Ruby', cost: 400, suit: '#a72d52', accent: '#ffb2b8', accessory: 'antenna' },
+      { id: 'cobalt', name: 'Cobalt', cost: 425, suit: '#2454a6', accent: '#a9d8ff', accessory: 'visor' },
+      { id: 'ivory', name: 'Ivory', cost: 450, suit: '#d9d1b9', accent: '#665c4b', accessory: 'none' },
+      { id: 'moss', name: 'Moss', cost: 475, suit: '#536d3b', accent: '#d4e79d', accessory: 'crown' },
+      { id: 'rose', name: 'Rose', cost: 500, suit: '#c85d78', accent: '#ffe0e7', accessory: 'antenna' },
+      { id: 'storm', name: 'Storm', cost: 525, suit: '#4e6172', accent: '#c9e2e8', accessory: 'visor' },
+      { id: 'amber', name: 'Amber', cost: 550, suit: '#be7027', accent: '#ffe08a', accessory: 'none' },
+      { id: 'jade', name: 'Jade', cost: 575, suit: '#167866', accent: '#a9f0c2', accessory: 'crown' },
+      { id: 'violet', name: 'Violet', cost: 600, suit: '#65449c', accent: '#d8b7ff', accessory: 'antenna' },
+      { id: 'aqua', name: 'Aqua', cost: 625, suit: '#2799a5', accent: '#c0fff4', accessory: 'visor' },
+      { id: 'copper', name: 'Copper', cost: 650, suit: '#a95d3e', accent: '#f7c18a', accessory: 'none' },
+      { id: 'pearl', name: 'Pearl', cost: 675, suit: '#c6d5d2', accent: '#6c8580', accessory: 'crown' },
+      { id: 'scarlet', name: 'Scarlet', cost: 700, suit: '#bd2935', accent: '#ffd166', accessory: 'antenna' },
+      { id: 'pine', name: 'Pine', cost: 725, suit: '#24583e', accent: '#b4e3a3', accessory: 'visor' },
+      { id: 'skyline', name: 'Skyline', cost: 750, suit: '#4f86bd', accent: '#f7d794', accessory: 'none' },
+      { id: 'plum', name: 'Plum', cost: 775, suit: '#713d67', accent: '#f4a9d3', accessory: 'crown' },
+      { id: 'seaglass', name: 'Sea Glass', cost: 800, suit: '#70aaa0', accent: '#e2f6d5', accessory: 'antenna' },
+      { id: 'firefly', name: 'Firefly', cost: 825, suit: '#4d6632', accent: '#f7e35e', accessory: 'visor' },
+      { id: 'blueberry', name: 'Blueberry', cost: 850, suit: '#3d4d8f', accent: '#d0c8ff', accessory: 'none' },
+      { id: 'papaya', name: 'Papaya', cost: 875, suit: '#e27832', accent: '#ffe3a1', accessory: 'crown' },
+      { id: 'bougainvillea', name: 'Bougainvillea', cost: 900, suit: '#b43f83', accent: '#ffd0ee', accessory: 'antenna' },
+      { id: 'eucalyptus', name: 'Eucalyptus', cost: 925, suit: '#568b75', accent: '#d0f0d3', accessory: 'visor' },
+      { id: 'nightfall', name: 'Nightfall', cost: 950, suit: '#26334f', accent: '#f4c95d', accessory: 'none' },
+      { id: 'tangerine', name: 'Tangerine', cost: 975, suit: '#dd672e', accent: '#fff1b5', accessory: 'crown' },
+      { id: 'peacock', name: 'Peacock', cost: 1000, suit: '#176f78', accent: '#4fd1bd', accessory: 'antenna' },
+      { id: 'sandstone', name: 'Sandstone', cost: 1025, suit: '#b88761', accent: '#f1d6ad', accessory: 'visor' },
+      { id: 'bluejay', name: 'Bluejay', cost: 1050, suit: '#356f9f', accent: '#d3edff', accessory: 'none' },
+      { id: 'hibiscus', name: 'Hibiscus', cost: 1075, suit: '#d34c5e', accent: '#ffd6a5', accessory: 'crown' },
+      { id: 'fern', name: 'Fern', cost: 1100, suit: '#39734f', accent: '#c3efad', accessory: 'antenna' },
+      { id: 'moonstone', name: 'Moonstone', cost: 1125, suit: '#71849b', accent: '#eef6ff', accessory: 'visor' },
+      { id: 'persimmon', name: 'Persimmon', cost: 1150, suit: '#c6532f', accent: '#ffd09c', accessory: 'none' },
+      { id: 'blueiris', name: 'Blue Iris', cost: 1175, suit: '#5268b7', accent: '#d9d5ff', accessory: 'crown' },
+      { id: 'sequoia', name: 'Sequoia', cost: 1200, suit: '#754033', accent: '#e7b27c', accessory: 'antenna' },
+      { id: 'rainwater', name: 'Rainwater', cost: 1225, suit: '#558da0', accent: '#d4f7f4', accessory: 'visor' },
+      { id: 'marigold', name: 'Marigold', cost: 1250, suit: '#d49b25', accent: '#fff4ad', accessory: 'none' },
+      { id: 'evergreen', name: 'Evergreen', cost: 1275, suit: '#1e5b4a', accent: '#b8df9d', accessory: 'crown' },
+      { id: 'cosmic', name: 'Cosmic', cost: 1300, suit: '#433e78', accent: '#f0a8ff', accessory: 'antenna' },
+      { id: 'watermelon', name: 'Watermelon', cost: 1325, suit: '#4d9a5a', accent: '#ff8c8c', accessory: 'visor' },
+      { id: 'sapphire', name: 'Sapphire', cost: 1350, suit: '#28509b', accent: '#8dd8ff', accessory: 'none' },
+      { id: 'terracotta', name: 'Terracotta', cost: 1375, suit: '#b65342', accent: '#f5c19e', accessory: 'crown' },
+      { id: 'willow', name: 'Willow', cost: 1400, suit: '#728d62', accent: '#e0e9b7', accessory: 'antenna' },
+      { id: 'electric', name: 'Electric', cost: 1425, suit: '#3561a8', accent: '#8effd8', accessory: 'visor' },
+      { id: 'raspberry', name: 'Raspberry', cost: 1450, suit: '#a93668', accent: '#ffc1d8', accessory: 'none' },
+      { id: 'topaz', name: 'Topaz', cost: 1475, suit: '#c77f24', accent: '#fff0a8', accessory: 'crown' },
+      { id: 'mangrove', name: 'Mangrove', cost: 1500, suit: '#3d6859', accent: '#c0e5bf', accessory: 'antenna' },
+      { id: 'polar', name: 'Polar', cost: 1525, suit: '#8bb6c5', accent: '#ffffff', accessory: 'visor' },
+      { id: 'dragonfruit', name: 'Dragonfruit', cost: 1550, suit: '#d24f80', accent: '#a6e36f', accessory: 'none' },
+      { id: 'ironwood', name: 'Ironwood', cost: 1575, suit: '#4c4b4a', accent: '#d1aa78', accessory: 'crown' },
+      { id: 'seabreeze', name: 'Sea Breeze', cost: 1600, suit: '#4d9bb0', accent: '#d1fff4', accessory: 'antenna' },
+      { id: 'cinnamon', name: 'Cinnamon', cost: 1625, suit: '#995438', accent: '#f6d39f', accessory: 'visor' },
+      { id: 'lotus', name: 'Lotus', cost: 1650, suit: '#d78bab', accent: '#fff1f7', accessory: 'none' },
+      { id: 'rainforest', name: 'Rainforest', cost: 1675, suit: '#246348', accent: '#92d66d', accessory: 'crown' },
+      { id: 'starlight', name: 'Starlight', cost: 1700, suit: '#505b91', accent: '#ffe99b', accessory: 'antenna' },
+      { id: 'canyon', name: 'Canyon', cost: 1725, suit: '#9d513d', accent: '#eec28f', accessory: 'visor' },
+      { id: 'iceberg', name: 'Iceberg', cost: 1750, suit: '#79aec3', accent: '#eaffff', accessory: 'none' },
+      { id: 'wildflower', name: 'Wildflower', cost: 1775, suit: '#8064a8', accent: '#f5d879', accessory: 'crown' },
+      { id: 'blockbuilder', name: 'Block Builder', cost: 1800, suit: '#4c9b55', accent: '#8b5a3c', accessory: 'none' },
+      { id: 'redstone', name: 'Redstone Runner', cost: 1825, suit: '#8f3029', accent: '#f04c3e', accessory: 'antenna' },
+      { id: 'cubeexplorer', name: 'Cube Explorer', cost: 1850, suit: '#4d78a8', accent: '#d8a15d', accessory: 'visor' },
+      { id: 'avatarstudio', name: 'Avatar Studio', cost: 1875, suit: '#e0a276', accent: '#3d4d68', accessory: 'crown' },
+      { id: 'obbychamp', name: 'Obby Champion', cost: 1900, suit: '#f06c43', accent: '#4bc0c8', accessory: 'visor' },
+      { id: 'pixelpilot', name: 'Pixel Pilot', cost: 1925, suit: '#5b63b7', accent: '#ffd166', accessory: 'antenna' },
+      { id: 'battlebot', name: 'Battle Bot', cost: 1950, suit: '#59636b', accent: '#ffcc4d', accessory: 'none' },
+      { id: 'skyknight', name: 'Sky Knight', cost: 1975, suit: '#3e6099', accent: '#dfe8ff', accessory: 'crown' },
+      { id: 'spellcaster', name: 'Spell Caster', cost: 2000, suit: '#693d91', accent: '#78f0dc', accessory: 'antenna' },
+      { id: 'kartstar', name: 'Kart Star', cost: 2025, suit: '#d63d35', accent: '#fff1c1', accessory: 'visor' },
+      { id: 'nightsamurai', name: 'Night Samurai', cost: 2050, suit: '#292d43', accent: '#e85b3f', accessory: 'none' },
+      { id: 'starvoyager', name: 'Star Voyager', cost: 2075, suit: '#354d70', accent: '#9ff3ff', accessory: 'antenna' },
+      { id: 'slimehopper', name: 'Slime Hopper', cost: 2100, suit: '#67b84f', accent: '#eaff9b', accessory: 'crown' },
+      { id: 'dragonrider', name: 'Dragon Rider', cost: 2125, suit: '#8b3e47', accent: '#f3b562', accessory: 'visor' },
+      { id: 'arcadehero', name: 'Arcade Hero', cost: 2150, suit: '#2f9e9a', accent: '#ff62b0', accessory: 'antenna' }
+    ];
+    function readStoredJson(key, fallback) {
+      const value = localStorage.getItem(key);
+      if (value === null) return fallback;
+      try {
+        return JSON.parse(value);
+      } catch (error) {
+        console.warn(`Ignoring invalid saved data for "${key}".`, error);
+        return fallback;
+      }
+    }
+
+    let customSkin = readStoredJson('desert-dash-custom-skin', null);
+    if (customSkin && (typeof customSkin !== 'object' || Array.isArray(customSkin)
+      || !/^#[0-9a-f]{6}$/i.test(customSkin.suit)
+      || !/^#[0-9a-f]{6}$/i.test(customSkin.accent)
+      || !['none', 'visor', 'crown', 'antenna'].includes(customSkin.accessory))) {
+      console.warn('Ignoring invalid saved custom skin.');
+      customSkin = null;
+    }
+    let unlockedSkins = readStoredJson('desert-dash-unlocked-skins', ['rookie']);
+    if (!Array.isArray(unlockedSkins) || !unlockedSkins.every(skinId => typeof skinId === 'string')) {
+      console.warn('Ignoring invalid saved unlocked skins.');
+      unlockedSkins = ['rookie'];
+    }
+
+    let networkPeer = null;
+    let networkConnection = null;
+    let remoteReady = false;
+    let onlineRunStarted = false;
+    let networkSendTimer = 0;
+    let worldSendTimer = 0;
+    let networkPingTimer = 0;
+    let networkLatency = null;
+    let remoteSnapshot = null;
+    let worldSnapshot = null;
+    let worldSequence = 0;
+    let lastWorldSequence = -1;
+    let remoteUsername = 'Opponent';
+    let remoteSkin = { suit: '#a44332', accent: '#f8f5ec', accessory: 'none', style: 'runner' };
+
+    usernameInput.value = storedUsername;
+
+    function username() {
+      return usernameInput.value.trim();
+    }
+
+    const blockedUsernameWords = ['admin', 'moderator', 'owner', 'fuck', 'shit', 'bitch', 'asshole', 'nigger', 'faggot'];
+
+    function usernameIsAllowed(value) {
+      return /^[A-Za-z0-9]{3,16}$/.test(value) && !blockedUsernameWords.some(word => value.toLowerCase().includes(word));
+    }
+
+    function saveUsername() {
+      const value = username();
+      if (!usernameIsAllowed(value)) return false;
+      usernameInput.value = value;
+      localStorage.setItem('desert-dash-username', usernameInput.value);
+      return true;
+    }
+
+    function setOnlineStatus(text) {
+      onlineStatus.textContent = text;
+    }
+
+    function updateOnlineControls() {
+      const online = state.online;
+      const partyLeader = online && state.networkPlayer === 1;
+      createRoomButton.disabled = Boolean(networkPeer);
+      joinRoomButton.disabled = Boolean(networkPeer);
+      pauseButton.disabled = online && !partyLeader;
+      restartButton.disabled = online && !partyLeader;
+      if (!online) {
+        const connecting = Boolean(networkPeer);
+        pauseButton.disabled = connecting;
+        restartButton.disabled = connecting;
+        startRunButton.disabled = connecting;
+        startRunButton.textContent = connecting ? 'Connecting to room...' : 'Start running';
+        return;
+      }
+      startRunButton.disabled = !partyLeader || !remoteReady || onlineRunStarted;
+      startRunButton.textContent = onlineRunStarted
+        ? 'Party run started'
+        : remoteReady ? 'Start party run' : 'Waiting for player 2...';
+    }
+
+    function validActorSnapshot(actor) {
+      return actor && Number.isFinite(actor.x) && Number.isFinite(actor.y) && Number.isFinite(actor.velocityY)
+        && actor.x >= -2000 && actor.x <= state.width + 2000
+        && actor.y >= -2000 && actor.y <= state.height + 2000
+        && Math.abs(actor.velocityY) <= 5000
+        && typeof actor.grounded === 'boolean' && typeof actor.ducking === 'boolean';
+    }
+
+    function validWorldObstacle(obstacle) {
+      return obstacle && ['main', 'opponent'].includes(obstacle.lane)
+        && (obstacle.kind === undefined || ['cactus', 'bat', 'boulder', 'tumbleweed'].includes(obstacle.kind))
+        && Number.isFinite(obstacle.x) && Number.isFinite(obstacle.y)
+        && obstacle.x >= -2000 && obstacle.x <= state.width + 2000
+        && obstacle.y >= -2000 && obstacle.y <= state.height + 2000
+        && Number.isFinite(obstacle.width) && obstacle.width > 0 && obstacle.width <= 100
+        && Number.isFinite(obstacle.height) && obstacle.height > 0 && obstacle.height <= 100
+        && typeof obstacle.tall === 'boolean' && typeof obstacle.fly === 'boolean';
+    }
+
+    function validWorldStar(star) {
+      return star && ['main', 'opponent'].includes(star.lane)
+        && Number.isFinite(star.x) && Number.isFinite(star.y)
+        && star.x >= -2000 && star.x <= state.width + 2000
+        && star.y >= -2000 && star.y <= state.height + 2000
+        && Number.isFinite(star.radius) && star.radius > 0 && star.radius <= 30;
+    }
+
+    function localActor() {
+      return state.networkPlayer === 2 ? opponent : player;
+    }
+
+    function activeSkin(player = 'player1') {
+      const selectedSkin = player === 'player2' ? state.selectedSkin2 : state.selectedSkin;
+      if (selectedSkin === 'custom' && customSkin) return customSkin;
+      return builtInSkins.find(skin => skin.id === selectedSkin) || builtInSkins[0];
+    }
+
+    function safeRemoteSkin(skin) {
+      if (!skin || typeof skin !== 'object') return { suit: '#a44332', accent: '#f8f5ec', accessory: 'none', style: 'runner' };
+      const suit = typeof skin.suit === 'string' && /^#[0-9a-f]{6}$/i.test(skin.suit) ? skin.suit : '#a44332';
+      const accent = typeof skin.accent === 'string' && /^#[0-9a-f]{6}$/i.test(skin.accent) ? skin.accent : '#f8f5ec';
+      const accessory = ['none', 'visor', 'crown', 'antenna'].includes(skin.accessory) ? skin.accessory : 'none';
+      const style = ['runner', 'blocky', 'armored'].includes(skin.style) ? skin.style : 'runner';
+      return { suit, accent, accessory, style };
+    }
+
+    function saveProgress() {
+      localStorage.setItem('desert-dash-coins', String(state.coins));
+      localStorage.setItem('desert-dash-skin', state.selectedSkin);
+      localStorage.setItem('desert-dash-skin-p1', state.selectedSkin);
+      localStorage.setItem('desert-dash-skin-p2', state.selectedSkin2);
+      localStorage.setItem('desert-dash-unlocked-skins', JSON.stringify(unlockedSkins));
+      if (customSkin) localStorage.setItem('desert-dash-custom-skin', JSON.stringify(customSkin));
+    }
+
+    function refreshChallenges() {
+      dailyChallengeElement.textContent = dailyChallenge.claimed
+        ? 'Daily challenge complete — come back tomorrow for another.'
+        : 'Survive for 60 seconds today to earn 50 coins.';
+      const progress = [
+        ['First Finish', achievements.runs >= 1, 'Finish a run — 20 coins'],
+        ['Star Collector', achievements.stars >= 25, `Collect 25 stars (${Math.min(25, achievements.stars)}/25) — 40 coins`],
+        ['Marathon Runner', achievements.marathon, 'Survive 120 seconds in one run — 75 coins']
+      ];
+      achievementsList.innerHTML = progress.map(([name, unlocked, description]) =>
+        `<span>${unlocked ? '✓' : '○'} <strong>${name}</strong> — ${unlocked ? 'Complete' : description}</span>`
+      ).join('');
+    }
+
+    function awardAchievements() {
+      const rewards = [
+        ['finish', achievements.runs >= 1, 20],
+        ['stars', achievements.stars >= 25, 40],
+        ['marathon', achievements.marathon, 75]
+      ];
+      achievements.claimed = Array.isArray(achievements.claimed) ? achievements.claimed : [];
+      rewards.forEach(([id, earned, reward]) => {
+        if (earned && !achievements.claimed.includes(id)) {
+          achievements.claimed.push(id);
+          state.coins += reward;
+        }
+      });
+      localStorage.setItem('desert-dash-achievements', JSON.stringify(achievements));
+      saveProgress();
+      refreshChallenges();
+    }
+
+    function updateDailyChallenge() {
+      const today = new Date().toLocaleDateString();
+      let changed = false;
+      if (dailyChallenge.date !== today) {
+        dailyChallenge = { date: today, claimed: false };
+        changed = true;
+      }
+      if (state.elapsed >= 60 && !dailyChallenge.claimed) {
+        dailyChallenge.claimed = true;
+        state.coins += 50;
+        saveProgress();
+        renderSkins();
+        localStorage.setItem('desert-dash-daily', JSON.stringify(dailyChallenge));
+        changed = true;
+      }
+      if (changed) refreshChallenges();
+    }
+
+    function renderSkins() {
+      const skins = customSkin ? [...builtInSkins, { ...customSkin, id: 'custom', name: 'My Custom Skin', cost: 0 }] : builtInSkins;
+      const selectedSkin = skinPlayerSelect.value === 'player2' ? state.selectedSkin2 : state.selectedSkin;
+      skinCoinsElement.textContent = String(state.coins);
+      coinsElement.textContent = String(state.coins);
+      skinList.innerHTML = skins.map(skin => {
+        const unlocked = skin.cost === 0 || unlockedSkins.includes(skin.id);
+        const selected = selectedSkin === skin.id;
+        const action = selected ? 'Equipped' : (unlocked ? 'Equip' : `Unlock ${skin.cost}`);
+        return `<div class="skin-card${selected ? ' selected' : ''}"><div class="skin-preview" style="--skin-suit:${skin.suit};--skin-accent:${skin.accent}"></div><strong>${skin.name}</strong><button class="${selected ? 'secondary' : ''}" data-skin-id="${skin.id}" ${!unlocked ? '' : ''}>${action}</button></div>`;
+      }).join('');
+      skinList.querySelectorAll('[data-skin-id]').forEach(button => button.addEventListener('click', () => {
+        const skin = skins.find(item => item.id === button.dataset.skinId);
+        const player = skinPlayerSelect.value;
+        const currentSkin = player === 'player2' ? state.selectedSkin2 : state.selectedSkin;
+        if (!skin || currentSkin === skin.id) return;
+        if (skin.cost && !unlockedSkins.includes(skin.id)) {
+          if (state.coins < skin.cost) return;
+          state.coins -= skin.cost;
+          unlockedSkins.push(skin.id);
+        }
+        if (player === 'player2') state.selectedSkin2 = skin.id;
+        else state.selectedSkin = skin.id;
+        saveProgress();
+        renderSkins();
+        sendNetworkProfile();
+      }));
+    }
+
+    function saveCustomSkin() {
+      customSkin = { name: 'My Custom Skin', suit: customSuit.value, accent: customAccent.value, accessory: customAccessory.value };
+      if (skinPlayerSelect.value === 'player2') state.selectedSkin2 = 'custom';
+      else state.selectedSkin = 'custom';
+      saveProgress();
+      renderSkins();
+      sendNetworkProfile();
+    }
+
+    function createShortRoomCode() {
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      return Array.from({ length: 6 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
+    }
+
+    function sendNetworkProfile() {
+      if (!state.online || !networkConnection?.open) return;
+      const player = state.networkPlayer === 2 ? 'player2' : 'player1';
+      const skin = activeSkin(player);
+      networkConnection.send({
+        type: 'profile',
+        username: username(),
+        skin: { suit: skin.suit, accent: skin.accent, accessory: skin.accessory, style: player === 'player2' ? state.playerTwoStyle : state.playerStyle }
+      });
+    }
+
+    function connectOnline(action, code = '') {
+      if (!window.Peer) {
+        setOnlineStatus('Online service is unavailable. Check your internet connection.');
+        return;
+      }
+      if (action === 'join' && !/^[A-Z0-9]{6}$/i.test(code.trim())) {
+        setOnlineStatus('Enter the 6-character room code first');
+        return;
+      }
+      if (!saveUsername()) {
+        setOnlineStatus('Username must be 3-16 English letters or numbers only.');
+        usernameInput.focus();
+        return;
+      }
+      leaveOnlineRoom();
+      leaveRoomButton.disabled = false;
+      setOnlineStatus('Connecting...');
+      const peer = new Peer(action === 'create' ? createShortRoomCode() : undefined);
+      networkPeer = peer;
+      updateOnlineControls();
+      peer.on('open', peerId => {
+        if (networkPeer !== peer) return;
+        if (action === 'create') {
+          roomCodeInput.value = peerId;
+          setOnlineStatus(`Room ${peerId} - waiting for player 2`);
+          peer.on('connection', connection => {
+            if (networkConnection || state.online) {
+              connection.close();
+              setOnlineStatus('Room is full - only two players can join');
+              return;
+            }
+            attachNetworkConnection(connection, 1);
+          });
+        } else {
+          const connection = peer.connect(code.trim().toUpperCase(), { reliable: true, serialization: 'json' });
+          attachNetworkConnection(connection, 2);
+        }
+      });
+      peer.on('error', error => {
+        if (networkPeer !== peer) return;
+        disconnectOnlineRoom(error.type === 'peer-unavailable' ? 'Room not found' : 'Could not connect');
+      });
+    }
+
+    function attachNetworkConnection(connection, networkPlayer) {
+      if (networkConnection && networkConnection !== connection) {
+        connection.close();
+        return;
+      }
+      networkConnection = connection;
+      connection.on('open', () => {
+        if (networkConnection !== connection) return;
+        state.online = true;
+        state.networkPlayer = networkPlayer;
+        state.coop = true;
+        state.ai = false;
+        state.worldConfigured = false;
+        remoteReady = false;
+        onlineRunStarted = false;
+        networkSendTimer = 0;
+        worldSendTimer = 0;
+        networkPingTimer = 0;
+        worldSequence = 0;
+        lastWorldSequence = -1;
+        setOnlineStatus(networkPlayer === 1 ? 'Player connected - choose a run and start' : 'Connected - waiting for the party leader');
+        leaveRoomButton.disabled = false;
+        sendNetworkProfile();
+        reset();
+        if (networkPlayer === 1) {
+          worldPicker.classList.remove('hidden');
+          message.classList.add('hidden');
+        } else {
+          worldPicker.classList.add('hidden');
+          messageTitle.textContent = 'Waiting for party leader';
+          messageHint.textContent = 'The party leader will choose the run and start the game.';
+          message.classList.remove('hidden');
+          connection.send({ type: 'ready' });
+        }
+        updateOnlineControls();
+      });
+      connection.on('data', message => {
+        if (networkConnection !== connection || !state.online) return;
+        if (!message || typeof message !== 'object') return;
+        if (message.type === 'ready' && state.networkPlayer === 1) {
+          remoteReady = true;
+          setOnlineStatus('Player 2 ready - choose a run and start');
+          updateOnlineControls();
+        } else if (message.type === 'start' && state.networkPlayer === 2 && !onlineRunStarted
+          && ['auto', 'Dunes', 'Canyon', 'Oasis', 'Moonlit', 'Redwood', 'Crystal', 'Salt Flats'].includes(message.biome)
+          && ['auto', 'clear', 'rain', 'thunderstorm'].includes(message.weather)) {
+          state.biomeChoice = message.biome;
+          state.weatherChoice = message.weather;
+          state.worldConfigured = true;
+          onlineRunStarted = true;
+          worldPicker.classList.add('hidden');
+          reset();
+          start();
+          setOnlineStatus('Party leader started the run');
+          updateOnlineControls();
+        } else if (message.type === 'profile') {
+          remoteUsername = typeof message.username === 'string' && /^[A-Za-z0-9]{3,16}$/.test(message.username)
+            ? message.username
+            : 'Opponent';
+          remoteSkin = safeRemoteSkin(message.skin);
+          setOnlineStatus(`${username()} vs ${remoteUsername}${networkLatency === null ? '' : ` - ${networkLatency} ms`}`);
+        } else if (message.type === 'ping') {
+          if (Number.isFinite(message.sentAt)) connection.send({ type: 'pong', sentAt: message.sentAt });
+        } else if (message.type === 'pong' && Number.isFinite(message.sentAt)) {
+          networkLatency = Math.max(0, Date.now() - message.sentAt);
+          setOnlineStatus(`${username()} vs ${remoteUsername} - ${networkLatency} ms`);
+        } else if (message.type === 'pause' && state.networkPlayer === 2 && onlineRunStarted && typeof message.paused === 'boolean') {
+          state.paused = message.paused;
+          if (state.paused) {
+            messageTitle.textContent = 'Paused by your opponent';
+            messageHint.textContent = 'Press Escape or Resume to continue';
+            document.getElementById('message').classList.remove('hidden');
+          } else {
+            document.getElementById('message').classList.add('hidden');
+          }
+          updatePauseButton();
+        } else if (message.type === 'input' && onlineRunStarted && state.active) {
+          const remote = state.networkPlayer === 1 ? opponent : player;
+          if (message.action === 'jump') jump(remote);
+          if (message.action === 'duck' && typeof message.value === 'boolean') duck(remote, message.value);
+        } else if (message.type === 'star' && state.networkPlayer === 2 && onlineRunStarted
+          && ['main', 'opponent'].includes(message.lane)
+          && Number.isFinite(message.x) && message.x >= -2000 && message.x <= state.width + 2000
+          && Number.isFinite(message.y) && message.y >= -2000 && message.y <= state.height + 2000) {
+          registerStarCollection({ x: message.x, y: message.y }, message.lane);
+        } else if (message.type === 'gameover' && onlineRunStarted && (state.active || state.gameOver)
+          && Number.isFinite(message.score) && message.score >= 0 && message.score <= 1000000000
+          && (message.obstacle === undefined || ['bat', 'cactus', 'boulder', 'tumbleweed'].includes(message.obstacle))
+          && (state.networkPlayer === 1
+            ? message.label === 'Player 2'
+            : ['Player 1', 'Player 2'].includes(message.label))) {
+          if (state.networkPlayer === 2) state.score = message.score;
+          if (state.gameOver) updateHud();
+          else endGame(message.label, true, message.obstacle || 'cactus');
+        } else if (message.type === 'restart' && state.networkPlayer === 2 && onlineRunStarted) {
+          onlineRunStarted = true;
+          reset();
+          start();
+          setOnlineStatus('Party leader restarted the run');
+        } else if (message.type === 'state' && onlineRunStarted) {
+          if (validActorSnapshot(message.actor)) remoteSnapshot = message.actor;
+        } else if (message.type === 'world' && state.networkPlayer === 2 && onlineRunStarted && validActorSnapshot(message.actor)
+          && Array.isArray(message.obstacles) && message.obstacles.length <= 80 && message.obstacles.every(validWorldObstacle)
+          && Array.isArray(message.stars) && message.stars.length <= 40 && message.stars.every(validWorldStar)
+          && Number.isFinite(message.elapsed) && message.elapsed >= 0 && message.elapsed <= 1000000000
+          && Number.isFinite(message.speed) && message.speed >= 0 && message.speed <= 2000
+          && Number.isFinite(message.score) && message.score >= 0 && message.score <= 1000000000
+          && (message.playerSpeedBonus === undefined || (Number.isFinite(message.playerSpeedBonus) && message.playerSpeedBonus >= 0 && message.playerSpeedBonus <= 1000000))
+          && (message.opponentSpeedBonus === undefined || (Number.isFinite(message.opponentSpeedBonus) && message.opponentSpeedBonus >= 0 && message.opponentSpeedBonus <= 1000000))
+          && (message.nearMissCount === undefined || (Number.isInteger(message.nearMissCount) && message.nearMissCount >= 0 && message.nearMissCount <= 1000000))
+          && (message.nearMissCombo === undefined || (Number.isInteger(message.nearMissCombo) && message.nearMissCombo >= 0 && message.nearMissCombo <= 1000))
+          && (message.nearMissTimer === undefined || (Number.isFinite(message.nearMissTimer) && message.nearMissTimer >= 0 && message.nearMissTimer <= 1.2))
+          && Number.isInteger(message.sequence) && message.sequence > lastWorldSequence) {
+          lastWorldSequence = message.sequence;
+          remoteSnapshot = message.actor;
+          worldSnapshot = {
+            obstacles: message.obstacles.slice(0, 80),
+            stars: message.stars.slice(0, 40),
+            elapsed: message.elapsed,
+            speed: message.speed,
+            score: message.score,
+            playerSpeedBonus: message.playerSpeedBonus ?? 0,
+            opponentSpeedBonus: message.opponentSpeedBonus ?? 0,
+            nearMissCount: message.nearMissCount ?? 0,
+            nearMissCombo: message.nearMissCombo ?? 0,
+            nearMissTimer: message.nearMissTimer ?? 0
+          };
+        }
+      });
+      connection.on('error', () => {
+        disconnectOnlineRoom('Connection interrupted. Rejoin the room.', connection);
+      });
+      connection.on('close', () => {
+        disconnectOnlineRoom('Other player disconnected - room closed', connection);
+      });
+    }
+
+    function disconnectOnlineRoom(status, expectedConnection = networkConnection) {
+      if (expectedConnection && expectedConnection !== networkConnection) return;
+      const connection = networkConnection;
+      const peer = networkPeer;
+      networkConnection = null;
+      networkPeer = null;
+      connection?.close();
+      peer?.destroy();
+      remoteSnapshot = null;
+      worldSnapshot = null;
+      lastWorldSequence = -1;
+      remoteUsername = 'Opponent';
+      remoteSkin = { suit: '#a44332', accent: '#f8f5ec', accessory: 'none', style: 'runner' };
+      networkLatency = null;
+      remoteReady = false;
+      onlineRunStarted = false;
+      state.online = false;
+      state.networkPlayer = 1;
+      state.active = false;
+      state.paused = false;
+      leaveRoomButton.disabled = true;
+      roomCodeInput.value = '';
+      reset();
+      setOnlineStatus(status);
+      updateOnlineControls();
+    }
+
+    function leaveOnlineRoom() {
+      disconnectOnlineRoom('Offline');
+    }
+
+    function sendNetworkState(delta) {
+      if (!state.online || !networkConnection?.open) return;
+      networkSendTimer -= delta;
+      worldSendTimer -= delta;
+      networkPingTimer -= delta;
+      if (networkPingTimer <= 0) {
+        networkPingTimer = .75;
+        networkConnection.send({ type: 'ping', sentAt: Date.now() });
+      }
+      if (networkSendTimer <= 0) {
+        networkSendTimer = .05;
+        const actor = localActor();
+        const message = {
+          type: 'state',
+          actor: { x: actor.x, y: actor.y, velocityY: actor.velocityY, grounded: actor.grounded, ducking: actor.ducking }
+        };
+        if (state.networkPlayer === 1 && worldSendTimer <= 0) {
+          worldSendTimer = .1;
+          message.type = 'world';
+          message.sequence = ++worldSequence;
+          message.actor = { x: actor.x, y: actor.y, velocityY: actor.velocityY, grounded: actor.grounded, ducking: actor.ducking };
+          message.obstacles = obstacles.map(({ lane, kind, x, y, width, height, tall, fly }) => ({ lane, kind, x, y, width, height, tall, fly }));
+          message.stars = stars.map(({ lane, x, y, radius }) => ({ lane, x, y, radius }));
+          message.elapsed = state.elapsed;
+          message.speed = state.speed;
+          message.score = state.score;
+          message.playerSpeedBonus = state.playerSpeedBonus;
+          message.opponentSpeedBonus = state.opponentSpeedBonus;
+          message.nearMissCount = state.nearMissCount;
+          message.nearMissCombo = state.nearMissCombo;
+          message.nearMissTimer = state.nearMissTimer;
+        }
+        networkConnection.send(message);
+      }
+    }
+
+    function checkNearMisses(actor, lane) {
+      const hitbox = actor.ducking
+        ? { x: actor.x + 6, y: actor.y + 20, width: actor.width - 11, height: 21 }
+        : { x: actor.x + 6, y: actor.y + 5, width: actor.width - 11, height: actor.height - 7 };
+      for (const obstacle of obstacles) {
+        if (obstacle.lane !== lane || obstacle.nearMissed) continue;
+        const obstacleBox = { x: obstacle.x + 3, y: obstacle.y + 2, width: obstacle.width - 6, height: obstacle.height - 2 };
+        const horizontalGap = obstacleBox.x > hitbox.x + hitbox.width
+          ? obstacleBox.x - (hitbox.x + hitbox.width)
+          : hitbox.x > obstacleBox.x + obstacleBox.width
+            ? hitbox.x - (obstacleBox.x + obstacleBox.width)
+            : 0;
+        const verticalGap = obstacleBox.y > hitbox.y + hitbox.height
+          ? obstacleBox.y - (hitbox.y + hitbox.height)
+          : hitbox.y > obstacleBox.y + obstacleBox.height
+            ? hitbox.y - (obstacleBox.y + obstacleBox.height)
+            : 0;
+        if (horizontalGap > 12 || verticalGap <= 0 || verticalGap > 14) continue;
+        obstacle.nearMissed = true;
+        state.nearMissCombo = state.nearMissTimer > 0 ? state.nearMissCombo + 1 : 1;
+        state.nearMissTimer = 1.2;
+        state.nearMissPulse = .8;
+        state.nearMissCount += 1;
+        state.score += 10 * state.nearMissCombo;
+        state.streak += 1;
+        state.streakPulse = .45;
+        burstStar({ x: obstacleBox.x + obstacleBox.width / 2, y: obstacleBox.y + obstacleBox.height / 2 }, '#55d6a5');
+        playGameSound('coin');
+        updateHud();
+      }
+    }
+
+    function drawWeather() {
+      const weather = currentWeather();
+      syncRainSound();
+      if (weather === 'clear') return;
+      if (weather === 'rain' || weather === 'thunderstorm') {
+        const offset = state.reducedMotion ? 0 : state.elapsed * 260;
+        context.save();
+        context.strokeStyle = weather === 'rain' ? 'rgba(57, 91, 112, .34)' : 'rgba(45, 59, 81, .48)';
+        context.lineWidth = 1.5;
+        const rainCount = state.graphicsQuality === 'performance' ? 24 : state.graphicsQuality === 'balanced' ? 42 : 70;
+        for (let index = 0; index < rainCount; index++) {
+          const x = (index * 97 + offset * .7) % (state.width + 30);
+          const y = (index * 53 + offset) % state.height;
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x - 5, y + (state.reducedMotion ? 5 : 13));
+          context.stroke();
+        }
+        if (!state.reducedMotion && state.graphicsQuality !== 'performance') {
+          context.fillStyle = 'rgba(220, 244, 246, .42)';
+          for (let index = 0; index < 7; index++) {
+            const x = (index * 173 + offset * .3) % state.width;
+            const y = groundY('main') + 4 + (index % 3) * 3;
+            context.beginPath();
+            context.ellipse(x, y, 4 + (index % 2), 1.5, 0, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+        context.restore();
+      }
+      if (weather === 'thunderstorm' && state.lightningFlash > 0 && !state.reducedMotion) {
+        context.fillStyle = `rgba(255, 255, 240, ${Math.min(.3, state.lightningFlash * 2)})`;
+        context.fillRect(0, 0, state.width, state.height);
+      }
+    }
+
+    function sendNetworkInput(action, value = true) {
+      if (!state.online || !networkConnection?.open) return;
+      networkConnection.send({ type: 'input', action, value });
+    }
+
+    function showTab(tab) {
+      const settingsActive = tab === 'settings';
+      const onlineActive = tab === 'online';
+      const controlsActive = tab === 'controls';
+      controlsTab.classList.toggle('active', controlsActive);
+      settingsTab.classList.toggle('active', settingsActive);
+      skinsTab.classList.toggle('active', tab === 'skins');
+      challengesTab.classList.toggle('active', tab === 'challenges');
+      onlineButton.classList.toggle('active', onlineActive);
+      controlsTab.setAttribute('aria-selected', String(controlsActive));
+      settingsTab.setAttribute('aria-selected', String(settingsActive));
+      skinsTab.setAttribute('aria-selected', String(tab === 'skins'));
+      challengesTab.setAttribute('aria-selected', String(tab === 'challenges'));
+      controlsPanel.classList.toggle('hidden', !controlsActive);
+      settingsPanel.classList.toggle('hidden', !settingsActive);
+      onlinePanel.classList.toggle('hidden', !onlineActive);
+      skinsPanel.classList.toggle('hidden', tab !== 'skins');
+      challengesPanel.classList.toggle('hidden', tab !== 'challenges');
+    }
+
+    let gameAudioContext = null;
+    let rainAudioSource = null;
+    let rainAudioGain = null;
+    let gameAudioUnlocked = false;
+
+    function getGameAudioContext() {
+      if (!gameAudioUnlocked || !state.gameSoundsEnabled || state.gameSoundVolume <= 0) return null;
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) return null;
+      if (!gameAudioContext) gameAudioContext = new AudioContextConstructor();
+      if (gameAudioContext.state === 'suspended') {
+        gameAudioContext.resume().catch(error => console.warn('Game audio could not start:', error));
+      }
+      return gameAudioContext;
+    }
+
+    function playGameSound(kind) {
+      const audio = getGameAudioContext();
+      if (!audio) return;
+      const notes = {
+        jump: [{ start: 310, end: 620, duration: .13, type: 'triangle' }],
+        coin: [{ start: 760, end: 1120, duration: .11, type: 'sine' }],
+        power: [{ start: 430, end: 880, duration: .2, type: 'triangle' }],
+        crash: [{ start: 190, end: 58, duration: .27, type: 'sawtooth' }]
+      }[kind];
+      if (!notes) return;
+      const now = audio.currentTime;
+      notes.forEach(note => {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = note.type;
+        oscillator.frequency.setValueAtTime(note.start, now);
+        oscillator.frequency.exponentialRampToValueAtTime(note.end, now + note.duration);
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(state.gameSoundVolume * .3, now + .012);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + note.duration);
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+        oscillator.start(now);
+        oscillator.stop(now + note.duration + .02);
+      });
+    }
+
+    function stopRainSound() {
+      if (!rainAudioSource || !gameAudioContext) return;
+      const source = rainAudioSource;
+      rainAudioSource = null;
+      const now = gameAudioContext.currentTime;
+      rainAudioGain.gain.cancelScheduledValues(now);
+      rainAudioGain.gain.setTargetAtTime(.0001, now, .05);
+      source.stop(now + .3);
+    }
+
+    function syncRainSound() {
+      const raining = state.active && !state.paused && state.gameSoundsEnabled
+        && state.gameSoundVolume > 0 && ['rain', 'thunderstorm'].includes(currentWeather());
+      if (!raining || !gameAudioContext || gameAudioContext.state === 'closed') {
+        stopRainSound();
+        return;
+      }
+      if (rainAudioSource) {
+        rainAudioGain.gain.setTargetAtTime(state.gameSoundVolume * .11, gameAudioContext.currentTime, .08);
+        return;
+      }
+      const buffer = gameAudioContext.createBuffer(1, gameAudioContext.sampleRate * 2, gameAudioContext.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
+      const source = gameAudioContext.createBufferSource();
+      const filter = gameAudioContext.createBiquadFilter();
+      rainAudioGain = gameAudioContext.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      filter.type = 'lowpass';
+      filter.frequency.value = 4200;
+      rainAudioGain.gain.setValueAtTime(.0001, gameAudioContext.currentTime);
+      rainAudioGain.gain.setTargetAtTime(state.gameSoundVolume * .11, gameAudioContext.currentTime, .35);
+      source.connect(filter);
+      filter.connect(rainAudioGain);
+      rainAudioGain.connect(gameAudioContext.destination);
+      rainAudioSource = source;
+      source.start();
+    }
+
+    function activateGameAudio() {
+      if (!state.gameSoundsEnabled) return;
+      gameAudioUnlocked = true;
+      getGameAudioContext();
+      syncRainSound();
+    }
+
+    function isLandscapeBlocked() {
+      const blocked = (navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches)
+        && window.matchMedia('(orientation: portrait)').matches;
+      landscapeGate.classList.toggle('visible', blocked);
+      return blocked;
+    }
+
+    function applySettings() {
+      ['dark-cyan', 'dark-pink', 'sunset', 'forest', 'ocean', 'violet', 'rose-gold', 'aurora', 'volcanic', 'arctic'].forEach(theme =>
+        document.body.classList.toggle(`theme-${theme}`, themeSelect.value === theme)
+      );
+      syncPreviewButtons(themePreviewButtons, 'data-theme-preview', themeSelect.value);
+      document.body.classList.toggle('high-contrast', contrastToggle.checked);
+      document.body.classList.toggle('reduced-motion', motionToggle.checked);
+      document.body.classList.toggle('canvas-duck-touch', touchActionSelect.value === 'duck');
+      state.reducedMotion = motionToggle.checked;
+      state.motionBlur = motionBlurToggle.checked;
+      state.playerStyle = playerStyleSelect.value;
+      state.playerTwoStyle = playerTwoStyleSelect.value;
+      state.touchAction = touchActionSelect.value;
+      state.graphicsQuality = graphicsQualitySelect.value;
+      state.qualityScale = 1;
+      state.frameSampleTime = 0;
+      state.frameSampleCount = 0;
+      state.skyDetails = skyDetailsToggle.checked;
+      state.scenePhotos = scenePhotosToggle.checked;
+      if (!state.skyDetails) stars.length = 0;
+      sceneryToggle.textContent = state.scenery ? 'Remove scenery' : 'Show scenery';
+      state.scareAudioEnabled = scareAudioToggle.checked;
+      state.scareVolume = Number(scareVolume.value);
+      state.gameSoundsEnabled = gameSoundsToggle.checked;
+      state.gameSoundVolume = Number(gameSoundVolume.value);
+      syncRainSound();
+      localStorage.setItem('desert-dash-settings', JSON.stringify({ theme: themeSelect.value, contrast: contrastToggle.checked, motion: motionToggle.checked, motionBlur: state.motionBlur, playerStyle: state.playerStyle, playerTwoStyle: state.playerTwoStyle, touchAction: state.touchAction, graphicsQuality: state.graphicsQuality, skyDetails: state.skyDetails, scenePhotos: state.scenePhotos, scenery: state.scenery, scareAudio: state.scareAudioEnabled, scareVolume: state.scareVolume, gameSounds: state.gameSoundsEnabled, gameSoundVolume: state.gameSoundVolume }));
+      resize();
+    }
+
+    function loadSettings() {
+      const saved = readStoredJson('desert-dash-settings', {}) || {};
+      const savedTheme = saved.theme === 'midnight' ? 'dark-cyan' : saved.theme === 'citrus' ? 'normal' : saved.theme;
+      themeSelect.value = ['normal', 'dark-cyan', 'dark-pink', 'sunset', 'forest', 'ocean', 'violet', 'rose-gold', 'aurora', 'volcanic', 'arctic'].includes(savedTheme) ? savedTheme : 'normal';
+      contrastToggle.checked = Boolean(saved.contrast);
+      motionToggle.checked = Boolean(saved.motion);
+      motionBlurToggle.checked = saved.motionBlur !== false;
+      playerStyleSelect.value = ['runner', 'blocky', 'armored'].includes(saved.playerStyle) ? saved.playerStyle : 'blocky';
+      playerTwoStyleSelect.value = ['runner', 'blocky', 'armored'].includes(saved.playerTwoStyle) ? saved.playerTwoStyle : 'blocky';
+      touchActionSelect.value = saved.touchAction === 'duck' ? 'duck' : 'jump';
+      graphicsQualitySelect.value = ['auto', 'performance', 'balanced', 'high'].includes(saved.graphicsQuality) ? saved.graphicsQuality : 'auto';
+      skyDetailsToggle.checked = saved.skyDetails !== false;
+      scenePhotosToggle.checked = saved.scenePhotos !== false;
+      state.scenery = saved.scenery !== false;
+      scareAudioToggle.checked = saved.scareAudio !== false;
+      scareVolume.value = String(Math.min(.12, Math.max(0, Number(saved.scareVolume ?? .08))));
+      gameSoundsToggle.checked = saved.gameSounds !== false;
+      gameSoundVolume.value = String(Math.min(.5, Math.max(0, Number(saved.gameSoundVolume ?? .18))));
+      applySettings();
+    }
+
+    controlsTab.addEventListener('click', () => showTab('controls'));
+    settingsTab.addEventListener('click', () => showTab('settings'));
+    skinsTab.addEventListener('click', () => showTab('skins'));
+    challengesTab.addEventListener('click', () => showTab('challenges'));
+    closeSkinsButton.addEventListener('click', () => showTab('controls'));
+    onlineButton.addEventListener('click', () => showTab('online'));
+    usernameInput.addEventListener('input', () => {
+      usernameInput.value = usernameInput.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 16);
+      if (blockedUsernameWords.some(word => username().toLowerCase().includes(word))) {
+        usernameInput.value = '';
+        setOnlineStatus('That username is not allowed.');
+        return;
+      }
+    });
+    saveCustomSkinButton.addEventListener('click', saveCustomSkin);
+    skinPlayerSelect.addEventListener('change', renderSkins);
+    themeSelect.addEventListener('change', applySettings);
+    graphicsQualitySelect.addEventListener('change', applySettings);
+    playerStyleSelect.addEventListener('change', () => {
+      applySettings();
+      sendNetworkProfile();
+    });
+    playerTwoStyleSelect.addEventListener('change', () => {
+      applySettings();
+      sendNetworkProfile();
+    });
+    touchActionSelect.addEventListener('change', applySettings);
+    themePreviewButtons.forEach(button => button.addEventListener('click', () => {
+      themeSelect.value = button.dataset.themePreview;
+      themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }));
+    biomeSelect.addEventListener('change', () => syncPreviewButtons(biomePreviewButtons, 'data-biome-preview', biomeSelect.value));
+    weatherSelect.addEventListener('change', () => syncPreviewButtons(weatherPreviewButtons, 'data-weather-preview', weatherSelect.value));
+    biomePreviewButtons.forEach(button => button.addEventListener('click', () => {
+      biomeSelect.value = button.dataset.biomePreview;
+      biomeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }));
+    weatherPreviewButtons.forEach(button => button.addEventListener('click', () => {
+      weatherSelect.value = button.dataset.weatherPreview;
+      weatherSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }));
+    contrastToggle.addEventListener('change', applySettings);
+    motionToggle.addEventListener('change', applySettings);
+    motionBlurToggle.addEventListener('change', applySettings);
+    skyDetailsToggle.addEventListener('change', applySettings);
+    scenePhotosToggle.addEventListener('change', applySettings);
+    sceneryToggle.addEventListener('click', () => {
+      state.scenery = !state.scenery;
+      applySettings();
+    });
+    scareAudioToggle.addEventListener('change', applySettings);
+    scareVolume.addEventListener('input', applySettings);
+    gameSoundsToggle.addEventListener('change', () => {
+      applySettings();
+      activateGameAudio();
+    });
+    gameSoundVolume.addEventListener('input', () => {
+      applySettings();
+      activateGameAudio();
+    });
+    document.addEventListener('pointerdown', activateGameAudio, { once: true, capture: true });
+    document.addEventListener('keydown', activateGameAudio, { once: true, capture: true });
+
+    const player = { x: 80, y: 0, width: 34, height: 46, velocityY: 0, grounded: true, ducking: false };
+    const opponent = { x: 80, y: 0, width: 34, height: 46, velocityY: 0, grounded: true, ducking: false };
+    const obstacles = [];
+    const stars = [];
+    const powerups = [];
+    const particles = [];
+    const biomes = [
+      { name: 'Dunes', sky: ['#d5e4e0', '#f4e6ca', '#f0c88f'], sun: '#fff8da', detail: ['#9b765b', '#746b5d', '#5c705f'] },
+      { name: 'Canyon', sky: ['#f2c5a5', '#e9a47e', '#b95e4b'], sun: '#fff0bd', detail: ['#a74e3d', '#875242', '#69483f'] },
+      { name: 'Oasis', sky: ['#b9e6d7', '#d2edc8', '#8fc6a2'], sun: '#fff5c2', detail: ['#44816a', '#57966e', '#817c4d'] },
+      { name: 'Moonlit', sky: ['#1c2942', '#35475b', '#514b59'], sun: '#f8e8ae', detail: ['#657c88', '#687276', '#66785f'] },
+      { name: 'Redwood', sky: ['#a2d0c4', '#d6d7b1', '#839c73'], sun: '#fff0bd', detail: ['#355846', '#55724b', '#806747'] },
+      { name: 'Crystal', sky: ['#c5dbf1', '#e6dff0', '#9eaed1'], sun: '#fff7d1', detail: ['#8194bf', '#6c83aa', '#9b7fa8'] },
+      { name: 'Salt Flats', sky: ['#b9dbe5', '#f4ecd8', '#d5d9c8'], sun: '#fff7d2', detail: ['#c7c1ad', '#a8b5aa', '#8da6a8'] }
+    ];
+    const scenePhotos = Object.fromEntries([
+      ['Dunes', 'gameplay-dunes.png'],
+      ['Canyon', 'gameplay-canyon.png'],
+      ['Oasis', 'gameplay-oasis.png'],
+      ['Moonlit', 'gameplay-canyon.png'],
+      ['Redwood', 'gameplay-oasis.png'],
+      ['Crystal', 'gameplay-dunes.png'],
+      ['Salt Flats', 'gameplay-dunes.png']
+    ].map(([biome, filename]) => {
+      const image = new Image();
+      image.addEventListener('error', () => console.error(`Unable to load in-game backdrop: assets/${filename}`), { once: true });
+      image.src = `assets/${filename}`;
+      return [biome, image];
+    }));
+    function currentBiome() {
+      if (state.biomeChoice !== 'auto') return biomes.find(biome => biome.name === state.biomeChoice) || biomes[0];
+      return biomes[Math.floor(state.elapsed / 30) % biomes.length];
+    }
+
+    function currentWeather() {
+      if (state.weatherChoice !== 'auto') return state.weatherChoice;
+      return ['clear', 'rain', 'thunderstorm'][Math.floor(state.elapsed / 35) % 3];
+    }
+
+    let dailyChallenge = readStoredJson('desert-dash-daily', null);
+    let achievements = readStoredJson('desert-dash-achievements', { runs: 0, stars: 0, marathon: false });
+    if (!achievements || typeof achievements !== 'object' || Array.isArray(achievements)
+      || !Number.isFinite(achievements.runs) || !Number.isFinite(achievements.stars)
+      || typeof achievements.marathon !== 'boolean') {
+      console.warn('Ignoring invalid saved achievements.');
+      achievements = { runs: 0, stars: 0, marathon: false };
+    }
+    if (!dailyChallenge || typeof dailyChallenge !== 'object' || Array.isArray(dailyChallenge)
+      || typeof dailyChallenge.date !== 'string' || typeof dailyChallenge.claimed !== 'boolean') {
+      dailyChallenge = { date: new Date().toLocaleDateString(), claimed: false };
+    }
+    if (!dailyChallenge || dailyChallenge.date !== new Date().toLocaleDateString()) {
+      dailyChallenge = { date: new Date().toLocaleDateString(), claimed: false };
+    }
+    const worldDetails = Array.from({ length: 36 }, (_, index) => ({
+      x: (index * 211) % 1800,
+      y: .62 + ((index * 29) % 13) / 100,
+      size: 4 + (index * 7) % 11,
+      kind: index % 5,
+      tone: index % 3
+    }));
+    const groundDetails = Array.from({ length: 12 }, (_, index) => ({
+      x: (index * 293) % 1600,
+      width: 8 + (index * 7) % 16,
+      kind: index % 3
+    }));
+    const clouds = [
+      { x: .12, y: .19, scale: 1 }, { x: .48, y: .1, scale: .7 }, { x: .78, y: .25, scale: 1.25 }
+    ];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ratio = window.devicePixelRatio || 1;
+      const qualityCap = { performance: 1, balanced: 1.35, high: 2, auto: 1.8 }[state.graphicsQuality] || 1.8;
+      const pixelBudgetCap = Math.sqrt(4000000 / Math.max(1, rect.width * rect.height));
+      const nextDpr = Math.max(.25, Math.min(ratio, qualityCap * state.qualityScale, pixelBudgetCap));
+      const canvasSizeChanged = rect.width !== state.width || rect.height !== state.height || nextDpr !== state.dpr;
+      state.width = rect.width;
+      state.height = rect.height;
+      state.dpr = nextDpr;
+      if (canvasSizeChanged) {
+        canvas.width = Math.floor(rect.width * state.dpr);
+        canvas.height = Math.floor(rect.height * state.dpr);
+        context.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+        state.cachedBackground = null;
+        state.lastCanvasDraw = 0;
+      }
+      player.x = laneBounds('main').left + Math.max(32, laneBounds('main').width * .1);
+      opponent.x = laneBounds('opponent').left + Math.max(32, laneBounds('opponent').width * .1);
+      if (player.grounded) player.y = groundY('main') - player.height;
+      if (opponent.grounded) opponent.y = groundY('opponent') - opponent.height;
+    }
+
+    function laneBounds(lane) {
+      if (!state.coop) return { left: 0, top: 0, width: state.width, height: state.height };
+      const left = lane === 'opponent' ? state.width / 2 : 0;
+      return { left, top: 0, width: state.width / 2, height: state.height };
+    }
+
+    function groundY(lane = 'main') {
+      const bounds = laneBounds(lane);
+      return bounds.top + bounds.height * .78;
+    }
+
+    function randomBetween(min, max) { return min + Math.random() * (max - min); }
+    function scoreText(value) { return String(Math.floor(value)).padStart(5, '0'); }
+
+    function reset() {
+      gameStage.classList.remove('is-shaking');
+      state.active = false;
+      state.gameOver = false;
+      state.paused = false;
+      state.score = 0;
+      state.speed = 360;
+      state.elapsed = 0;
+      state.biomeTransitionTimer = 0;
+      state.biomeTransitionFrom = '';
+      state.biomeTransitionName = '';
+      state.lastBiome = currentBiome().name;
+      state.milestoneTimer = 0;
+      state.milestoneScore = 0;
+      state.nextMilestone = 500;
+      state.spawnTimer = 1.15;
+      state.opponentSpawnTimer = 1.6;
+      state.starSpawnTimer = 2.8;
+      state.lightningTimer = 0;
+      state.lightningFlash = 0;
+      state.powerupTimer = 10;
+      state.shieldTimer = 0;
+      state.magnetTimer = 0;
+      state.slowTimer = 0;
+      state.dashTimer = 0;
+      state.aiThinkTimer = 0;
+      state.cheaterTimer = randomBetween(5, 10);
+      state.glitchTimer = 0;
+      state.scareTimer = 0;
+      state.playerSpeedBonus = 0;
+      state.opponentSpeedBonus = 0;
+      state.streak = 0;
+      state.streakPulse = 0;
+      state.nearMissCount = 0;
+      state.nearMissCombo = 0;
+      state.nearMissTimer = 0;
+      state.nearMissPulse = 0;
+      state.groundOffset = 0;
+      player.velocityY = 0;
+      player.grounded = true;
+      player.ducking = false;
+      opponent.velocityY = 0;
+      opponent.grounded = true;
+      opponent.ducking = false;
+      obstacles.length = 0;
+      stars.length = 0;
+      powerups.length = 0;
+      particles.length = 0;
+      remoteSnapshot = null;
+      worldSnapshot = null;
+      player.y = groundY('main') - player.height;
+      opponent.y = groundY('opponent') - opponent.height;
+      messageTitle.textContent = 'Ready to run?';
+      messageHint.textContent = state.ai
+        ? `Black: W / S - Red AI: ${aiDifficultyNames[state.aiDifficulty]}${state.aiDifficulty === 4 ? ' / code 80505896649496484680468946809b' : ''}`
+        : (state.coop ? 'Black: W / S - Red: Up / Down' : 'Press W, tap, or click to start');
+      message.classList.remove('hidden');
+      modeButton.textContent = state.coop ? 'Solo' : 'Co-op';
+      aiModeButton.textContent = state.ai ? `AI: ${aiDifficultyNames[state.aiDifficulty]}` : 'AI Mode';
+      updateTouchControls();
+      updatePauseButton();
+      updateHud();
+      draw();
+    }
+
+    function start() {
+      if (isLandscapeBlocked()) return;
+      if (networkPeer && !state.online) return;
+      if (state.online && (!onlineRunStarted || (state.networkPlayer === 2 && state.gameOver))) return;
+      if (!state.worldConfigured && !state.online) {
+        worldPicker.classList.remove('hidden');
+        message.classList.add('hidden');
+        return;
+      }
+      if (state.gameOver) reset();
+      state.paused = false;
+      updatePauseButton();
+      state.active = true;
+      message.classList.add('hidden');
+      jump(localActor());
+    }
+
+    function jump(actor = localActor()) {
+      if (!worldPicker.classList.contains('hidden')) return;
+      if (state.paused) {
+        if (actor === localActor() && (!state.online || state.networkPlayer === 1)) togglePause();
+        return;
+      }
+      if (!state.active) {
+        if (state.online && state.gameOver && state.networkPlayer === 1) restartButton.click();
+        else start();
+        return;
+      }
+      if (actor.grounded) {
+        playGameSound('jump');
+        if (actor === localActor() && navigator.maxTouchPoints > 0) navigator.vibrate?.(12);
+        actor.velocityY = -690;
+        actor.grounded = false;
+        burstDust(actor, actor === player ? '#252521' : '#a44332');
+        if (state.online && actor === localActor()) sendNetworkInput('jump');
+      }
+    }
+
+    function duck(actor, value) {
+      const nextValue = value && actor.grounded;
+      if (actor.ducking === nextValue) return;
+      actor.ducking = nextValue;
+      if (state.online && actor === localActor()) sendNetworkInput('duck', actor.ducking);
+    }
+
+    function spawnObstacle(lane = 'main') {
+      const roll = Math.random();
+      const kind = state.elapsed > 12 && roll < .12
+        ? 'tumbleweed'
+        : state.elapsed > 8 && roll < .27
+          ? 'boulder'
+          : state.elapsed > 5 && roll < .52
+            ? 'bat'
+            : 'cactus';
+      const fly = kind === 'bat';
+      const tall = kind === 'cactus' && Math.random() > .55;
+      const width = kind === 'boulder'
+        ? randomBetween(34, 48)
+        : kind === 'tumbleweed'
+          ? randomBetween(30, 42)
+          : fly ? randomBetween(28, 40) : (tall ? randomBetween(20, 27) : randomBetween(27, 44));
+      const height = kind === 'boulder'
+        ? randomBetween(34, 46)
+        : kind === 'tumbleweed'
+          ? randomBetween(28, 38)
+          : fly ? 22 : (tall ? randomBetween(47, 66) : randomBetween(25, 39));
+      const y = fly ? groundY(lane) - randomBetween(57, 72) : groundY(lane) - height;
+      const bounds = laneBounds(lane);
+      obstacles.push({ lane, kind, x: bounds.left + bounds.width + 20, y, width, height, tall, fly });
+      const difficulty = Math.min(state.elapsed / 100, 1);
+      state.spawnTimer = randomBetween(.98 - difficulty * .05, 1.35 - difficulty * .2);
+    }
+
+    function spawnStar(lane) {
+      const bounds = laneBounds(lane);
+      stars.push({ lane, x: bounds.left + bounds.width + 30, y: randomBetween(bounds.top + 35, groundY(lane) - 45), radius: 9 });
+      const difficulty = Math.min(state.elapsed / 160, .65);
+      state.starSpawnTimer = randomBetween(2.8 + difficulty * 2, 5.2 + difficulty * 4);
+    }
+
+    function spawnPowerup() {
+      const bounds = laneBounds('main');
+      const types = ['shield', 'magnet', 'slow', 'dash'];
+      powerups.push({
+        type: types[Math.floor(Math.random() * types.length)],
+        x: bounds.left + bounds.width + 24,
+        y: groundY('main') - 54,
+        radius: 13
+      });
+      state.powerupTimer = randomBetween(13, 20);
+    }
+
+    function update(delta) {
+      state.elapsed += delta;
+      state.score += delta * 10;
+      state.biomeTransitionTimer = Math.max(0, state.biomeTransitionTimer - delta);
+      state.milestoneTimer = Math.max(0, state.milestoneTimer - delta);
+      const biomeName = currentBiome().name;
+      if (state.lastBiome && state.lastBiome !== biomeName) {
+        state.biomeTransitionFrom = state.lastBiome;
+        state.biomeTransitionName = biomeName;
+        state.biomeTransitionTimer = 1.6;
+      }
+      state.lastBiome = biomeName;
+      while (state.score >= state.nextMilestone) {
+        state.milestoneScore = state.nextMilestone;
+        state.nextMilestone += 500;
+        state.milestoneTimer = 2.4;
+        state.coins += 10;
+        saveProgress();
+        renderSkins();
+        playGameSound('coin');
+        burstStar({ x: state.width / 2, y: state.height * .36 }, '#ffd166');
+      }
+      state.speed = Math.min(670, 360 + state.elapsed * 4.9);
+      state.shieldTimer = Math.max(0, state.shieldTimer - delta);
+      state.magnetTimer = Math.max(0, state.magnetTimer - delta);
+      state.slowTimer = Math.max(0, state.slowTimer - delta);
+      state.dashTimer = Math.max(0, state.dashTimer - delta);
+      state.lightningTimer -= delta;
+      state.lightningFlash = Math.max(0, state.lightningFlash - delta);
+      if (currentWeather() === 'thunderstorm' && state.lightningTimer <= 0) {
+        state.lightningTimer = randomBetween(7, 14);
+        state.lightningFlash = .14;
+      }
+      updateDailyChallenge();
+      if (state.elapsed >= 120 && !achievements.marathon) {
+        achievements.marathon = true;
+        awardAchievements();
+      }
+      applyWorldSnapshot();
+      state.groundOffset = (state.groundOffset + state.speed * delta) % 40;
+      state.streakPulse = Math.max(0, state.streakPulse - delta);
+      state.nearMissTimer = Math.max(0, state.nearMissTimer - delta);
+      state.nearMissPulse = Math.max(0, state.nearMissPulse - delta);
+      if (state.nearMissTimer === 0) state.nearMissCombo = 0;
+      state.coinTimer += delta;
+      if (state.coinTimer >= 1) {
+        const earned = Math.floor(state.coinTimer);
+        state.coins += earned;
+        state.coinTimer -= earned;
+        saveProgress();
+        coinsElement.textContent = String(state.coins);
+        skinCoinsElement.textContent = String(state.coins);
+        if (builtInSkins.some(skin => skin.cost === state.coins)) renderSkins();
+      }
+      particles.forEach(particle => {
+        particle.x += particle.velocityX * delta;
+        particle.y += particle.velocityY * delta;
+        particle.velocityY += 420 * delta;
+        particle.life -= delta;
+      });
+      while (particles.length && particles[0].life <= 0) particles.shift();
+      if (state.ai && state.aiDifficulty === 4) {
+        state.cheaterTimer -= delta;
+        state.glitchTimer = Math.max(0, state.glitchTimer - delta);
+        state.scareTimer = Math.max(0, state.scareTimer - delta);
+        if (state.cheaterTimer <= 0) {
+          state.cheaterTimer = randomBetween(6, 13);
+          state.glitchTimer = .25;
+          if (Math.random() > .35) triggerJumpScare();
+        }
+      }
+      if (!state.online || state.networkPlayer === 1) {
+        state.spawnTimer -= delta;
+        if (state.spawnTimer <= 0) spawnObstacle();
+      }
+      if (state.coop && (!state.online || state.networkPlayer === 1)) {
+        state.opponentSpawnTimer -= delta;
+        if (state.opponentSpawnTimer <= 0) {
+          spawnObstacle('opponent');
+          state.opponentSpawnTimer = state.spawnTimer + randomBetween(.2, .7);
+        }
+      }
+      if (!state.online || state.networkPlayer === 1) {
+        state.starSpawnTimer -= delta;
+        state.powerupTimer -= delta;
+        if (state.skyDetails && state.starSpawnTimer <= 0 && Math.random() > Math.min(.65, state.elapsed / 190)) {
+          spawnStar(state.coop ? (Math.random() > .5 ? 'main' : 'opponent') : 'main');
+        }
+        if (!state.online && state.powerupTimer <= 0) spawnPowerup();
+      }
+
+      if (!state.online || state.networkPlayer !== 2) updateActor(player, 'main', delta);
+      if (state.coop && (!state.online || state.networkPlayer !== 1)) updateActor(opponent, 'opponent', delta);
+      updateRemoteActor(delta);
+      updateAI(delta);
+      sendNetworkState(delta);
+
+      const movementSpeed = state.speed * (state.slowTimer > 0 ? .65 : 1) * (state.dashTimer > 0 ? 1.55 : 1);
+      obstacles.forEach(obstacle => {
+        const obstacleSpeed = movementSpeed + (obstacle.lane === 'opponent' ? state.opponentSpeedBonus * 360 : state.playerSpeedBonus * 360);
+        obstacle.x -= obstacleSpeed * delta;
+      });
+      if (!state.online || state.networkPlayer === 1) {
+        checkNearMisses(player, 'main');
+        if (state.coop) checkNearMisses(opponent, 'opponent');
+      }
+      stars.forEach(star => {
+        const distance = star.x - player.x;
+        if (state.magnetTimer > 0 && star.lane === 'main' && distance > 0 && distance < 190) {
+          star.x -= Math.min(220, (190 - distance) * 2) * delta;
+          star.y += (player.y + player.height / 2 - star.y) * Math.min(1, delta * 5);
+        }
+        const starSpeed = movementSpeed + (star.lane === 'opponent' ? state.opponentSpeedBonus * 360 : state.playerSpeedBonus * 360);
+        star.x -= starSpeed * delta;
+      });
+      powerups.forEach(powerup => { powerup.x -= movementSpeed * delta; });
+      particles.forEach(particle => {
+        particle.x -= state.speed * delta * .18;
+      });
+      obstacles.forEach(obstacle => {
+        const bounds = laneBounds(obstacle.lane);
+        obstacle.offscreen = obstacle.x + obstacle.width < bounds.left - 10;
+      });
+      stars.forEach(star => {
+        const bounds = laneBounds(star.lane);
+        star.offscreen = star.x + star.radius < bounds.left - 10;
+      });
+      while (obstacles.length && obstacles[0].offscreen) obstacles.shift();
+      while (stars.length && stars[0].offscreen) stars.shift();
+      while (powerups.length && powerups[0].x + powerups[0].radius < -10) powerups.shift();
+
+      if (!state.online) collectPowerups();
+      if (state.online) {
+        const actor = localActor();
+        const lane = state.networkPlayer === 1 ? 'main' : 'opponent';
+        checkCollisions(actor, lane, state.networkPlayer === 1 ? 'Player 1' : 'Player 2');
+        if (state.networkPlayer === 1) {
+          checkCollisions(opponent, 'opponent', 'Player 2');
+          collectStars(player, 'main');
+          collectStars(opponent, 'opponent');
+        }
+      } else {
+        checkCollisions(player, 'main', 'Player 1');
+        if (state.coop && state.active) checkCollisions(opponent, 'opponent', 'Player 2');
+        collectStars(player, 'main');
+        if (state.coop) collectStars(opponent, 'opponent');
+      }
+      updateHud();
+    }
+
+    function updateActor(actor, lane, delta) {
+      actor.velocityY += 1900 * delta;
+      actor.y += actor.velocityY * delta;
+      if (actor.y >= groundY(lane) - actor.height) {
+        const landed = !actor.grounded && actor.velocityY > 0;
+        actor.y = groundY(lane) - actor.height;
+        actor.velocityY = 0;
+        actor.grounded = true;
+        if (landed) burstDust(actor, actor === player ? '#d2a46a' : '#bb7860');
+      }
+    }
+
+    function updateRemoteActor(delta) {
+      if (!state.online || !remoteSnapshot) return;
+      const remote = state.networkPlayer === 1 ? opponent : player;
+      const smoothing = 1 - Math.exp(-delta * 18);
+      remote.y += (remoteSnapshot.y - remote.y) * smoothing;
+      remote.velocityY = remoteSnapshot.velocityY;
+      remote.grounded = remoteSnapshot.grounded;
+      remote.ducking = remoteSnapshot.ducking;
+    }
+
+    function applyWorldSnapshot() {
+      if (!state.online || state.networkPlayer !== 2 || !worldSnapshot) return;
+      obstacles.splice(0, obstacles.length, ...worldSnapshot.obstacles);
+      stars.splice(0, stars.length, ...worldSnapshot.stars);
+      state.elapsed = worldSnapshot.elapsed;
+      state.speed = worldSnapshot.speed;
+      state.score = worldSnapshot.score;
+      state.playerSpeedBonus = worldSnapshot.playerSpeedBonus;
+      state.opponentSpeedBonus = worldSnapshot.opponentSpeedBonus;
+      if (worldSnapshot.nearMissCount > state.nearMissCount) state.nearMissPulse = .8;
+      state.nearMissCount = worldSnapshot.nearMissCount;
+      state.nearMissCombo = worldSnapshot.nearMissCombo;
+      state.nearMissTimer = worldSnapshot.nearMissTimer;
+      worldSnapshot = null;
+    }
+
+    const aiDifficultyNames = ['Easy', 'Mid', 'Hard', 'Unbeatable', 'Cheater'];
+    const aiReactionTimes = [.36, .22, .12, .03, .1];
+    const aiMistakeRates = [.12, .16, .04, 0, 0];
+
+    function updateAI(delta) {
+      if (!state.ai || !state.active) return;
+      state.aiThinkTimer -= delta;
+      if (state.aiDifficulty === 3) state.aiThinkTimer = 0;
+      if (state.aiThinkTimer > 0) return;
+      state.aiThinkTimer = aiReactionTimes[state.aiDifficulty];
+      if (state.aiDifficulty === 4) {
+        opponent.ducking = false;
+        if (opponent.grounded && Math.random() > .35) jump(opponent);
+        return;
+      }
+
+      const lookAhead = state.aiDifficulty === 3 ? Math.max(270, state.speed * .74) : 170;
+      const threats = obstacles
+        .filter(obstacle => obstacle.lane === 'opponent' && obstacle.x > opponent.x && obstacle.x - opponent.x < lookAhead)
+        .sort((first, second) => first.x - second.x);
+      const threat = threats[0];
+      const starTarget = stars.find(star => star.lane === 'opponent' && star.x > opponent.x && star.x - opponent.x < 190);
+      const threatDistance = threat ? threat.x - opponent.x : Infinity;
+      const flyDodgeDistance = state.aiDifficulty === 3 ? state.speed * .46 : 175;
+      if (threat && threat.fly && threatDistance < flyDodgeDistance && opponent.grounded) {
+        duck(opponent, true);
+        return;
+      }
+      if (!threat || !threat.fly || threatDistance > (state.aiDifficulty === 3 ? 70 : 45)) duck(opponent, false);
+      const safeForStar = state.aiDifficulty !== 3 || (!threat && !threats.some(obstacle => obstacle.x - opponent.x < state.speed * .9));
+      if (starTarget && opponent.grounded && safeForStar && (!threat || threatDistance > 150)) {
+        jump(opponent);
+        return;
+      }
+      if (!threat || Math.random() < aiMistakeRates[state.aiDifficulty]) return;
+      const jumpDistance = state.aiDifficulty === 3 ? state.speed * .73 : 210;
+      if (!threat.fly && threatDistance < jumpDistance && opponent.grounded) {
+        jump(opponent);
+      }
+    }
+
+    function checkCollisions(actor, lane, label) {
+      if (state.ai && state.aiDifficulty === 4 && label === 'Player 2') return;
+      const hitbox = actor.ducking
+        ? { x: actor.x + 6, y: actor.y + 20, width: actor.width - 11, height: 21 }
+        : { x: actor.x + 6, y: actor.y + 5, width: actor.width - 11, height: actor.height - 7 };
+      for (const obstacle of obstacles) {
+        if (obstacle.lane !== lane) continue;
+        const obstacleBox = { x: obstacle.x + 3, y: obstacle.y + 2, width: obstacle.width - 6, height: obstacle.height - 2 };
+        if (hitbox.x < obstacleBox.x + obstacleBox.width && hitbox.x + hitbox.width > obstacleBox.x && hitbox.y < obstacleBox.y + obstacleBox.height && hitbox.y + hitbox.height > obstacleBox.y) {
+          if (state.dashTimer > 0) {
+            obstacles.splice(obstacles.indexOf(obstacle), 1);
+            state.score += 25;
+            state.streak += 1;
+            state.streakPulse = .45;
+            burstStar({ x: obstacle.x + obstacle.width / 2, y: obstacle.y + obstacle.height / 2 }, '#ffd166');
+            break;
+          }
+          if (state.shieldTimer > 0) {
+            obstacles.splice(obstacles.indexOf(obstacle), 1);
+            state.shieldTimer = 0;
+            state.streak += 1;
+            break;
+          }
+          endGame(label, false, obstacle.kind || (obstacle.fly ? 'bat' : 'cactus'));
+          break;
+        }
+      }
+    }
+
+    function triggerJumpScare() {
+      if (!state.active) return;
+      state.glitchTimer = .8;
+      state.scareTimer = .8;
+      playScareSound();
+    }
+
+    function playScareSound() {
+      if (!state.scareAudioEnabled || state.scareVolume <= 0) return;
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioContext.currentTime;
+      const master = audioContext.createGain();
+      master.gain.setValueAtTime(.0001, now);
+      master.gain.exponentialRampToValueAtTime(state.scareVolume, now + .015);
+      master.gain.exponentialRampToValueAtTime(.0001, now + .46);
+      master.connect(audioContext.destination);
+      [
+        { type: 'sawtooth', start: 410, end: 76 },
+        { type: 'square', start: 97, end: 42 }
+      ].forEach(tone => {
+        const oscillator = audioContext.createOscillator();
+        oscillator.type = tone.type;
+        oscillator.frequency.setValueAtTime(tone.start, now);
+        oscillator.frequency.exponentialRampToValueAtTime(tone.end, now + .4);
+        oscillator.connect(master);
+        oscillator.start(now);
+        oscillator.stop(now + .48);
+      });
+      window.setTimeout(() => audioContext.close(), 600);
+    }
+
+    function collectStars(actor, lane) {
+      for (let index = stars.length - 1; index >= 0; index--) {
+        const star = stars[index];
+        if (star.lane !== lane) continue;
+        const distance = Math.hypot(actor.x + actor.width / 2 - star.x, actor.y + actor.height / 2 - star.y);
+        if (distance < 25) {
+          stars.splice(index, 1);
+          registerStarCollection(star, lane, true);
+        }
+      }
+    }
+
+    function registerStarCollection(star, lane, notifyRemote = false) {
+      playGameSound('coin');
+      state.streak += 1;
+      state.streakPulse = .45;
+      achievements.stars += 1;
+      awardAchievements();
+      burstStar(star, lane === 'main' ? '#f4b342' : '#f08a52');
+      if (lane === 'main') state.opponentSpeedBonus += .2;
+      else state.playerSpeedBonus += .2;
+      if (notifyRemote && state.online && state.networkPlayer === 1 && networkConnection?.open) {
+        networkConnection.send({ type: 'star', lane, x: star.x, y: star.y });
+      }
+      updateHud();
+    }
+
+    function collectPowerups() {
+      for (let index = powerups.length - 1; index >= 0; index--) {
+        const powerup = powerups[index];
+        const distance = Math.hypot(player.x + player.width / 2 - powerup.x, player.y + player.height / 2 - powerup.y);
+        if (distance > 32) continue;
+        playGameSound('power');
+        powerups.splice(index, 1);
+        if (powerup.type === 'shield') state.shieldTimer = 8;
+        if (powerup.type === 'magnet') state.magnetTimer = 8;
+        if (powerup.type === 'slow') state.slowTimer = 8;
+        if (powerup.type === 'dash') state.dashTimer = 5;
+        const colors = { shield: '#64b5f6', magnet: '#d889f3', slow: '#70c99a', dash: '#ffd166' };
+        burstStar(powerup, colors[powerup.type]);
+      }
+    }
+
+    function endGame(label = 'Player 1', fromNetwork = false, obstacleType = 'cactus') {
+      if (state.gameOver) return;
+      playGameSound('crash');
+      stopRainSound();
+      gameStage.classList.remove('is-shaking');
+      void gameStage.offsetWidth;
+      gameStage.classList.add('is-shaking');
+      state.active = false;
+      state.gameOver = true;
+      state.paused = false;
+      achievements.runs += 1;
+      awardAchievements();
+      state.best = Math.max(state.best, Math.floor(state.score));
+      localStorage.setItem('desert-dash-best', state.best);
+      const collisionMessages = {
+        bat: 'hit a bat',
+        boulder: 'hit a boulder',
+        tumbleweed: 'hit a tumbleweed',
+        cactus: 'clipped a cactus'
+      };
+      messageTitle.textContent = `${label} ${collisionMessages[obstacleType] || collisionMessages.cactus}`;
+      messageHint.textContent = `Score ${scoreText(state.score)} - press Space or tap to try again`;
+      message.classList.remove('hidden');
+      updateHud();
+      updatePauseButton();
+      if (state.online && !fromNetwork && networkConnection?.open) {
+        networkConnection.send({ type: 'gameover', label, score: state.score, obstacle: obstacleType });
+      }
+    }
+
+    function updatePauseButton() {
+      pauseButton.textContent = state.paused ? 'Resume (Esc)' : 'Pause (Esc)';
+      pauseButton.setAttribute('aria-pressed', String(state.paused));
+    }
+
+    function togglePause() {
+      if (!state.active) return;
+      if (state.online && state.networkPlayer !== 1) {
+        setOnlineStatus('Only the party leader can pause or resume');
+        return;
+      }
+      state.paused = !state.paused;
+      syncRainSound();
+      if (state.paused) {
+        messageTitle.textContent = 'Paused';
+        messageHint.textContent = 'Press Escape or Space to resume';
+        message.classList.remove('hidden');
+      } else {
+        message.classList.add('hidden');
+      }
+      if (state.online && networkConnection?.open) {
+        networkConnection.send({ type: 'pause', paused: state.paused });
+      }
+      updatePauseButton();
+    }
+
+    function updateHud() {
+      scoreElement.textContent = scoreText(state.score);
+      bestElement.textContent = scoreText(state.best);
+      const baseMovementSpeed = state.speed * (state.slowTimer > 0 ? .65 : 1) * (state.dashTimer > 0 ? 1.55 : 1);
+      const paceLevel = Math.min(100, Math.max(1, Math.floor((baseMovementSpeed - 360) / (670 - 360) * 99) + 1));
+      paceElement.textContent = state.coop
+        ? `${paceLevel}/100 · ${((baseMovementSpeed + state.playerSpeedBonus * 360) / 360).toFixed(1)}/${((baseMovementSpeed + state.opponentSpeedBonus * 360) / 360).toFixed(1)}x`
+        : `${paceLevel}/100 · ${(baseMovementSpeed / 360).toFixed(1)}x`;
+      paceElement.title = state.coop
+        ? `Pace ${paceLevel} of 100; Player 1 ${((baseMovementSpeed + state.playerSpeedBonus * 360) / 360).toFixed(1)}x, Player 2 ${((baseMovementSpeed + state.opponentSpeedBonus * 360) / 360).toFixed(1)}x`
+        : `Pace ${paceLevel} of 100; ${(baseMovementSpeed / 360).toFixed(1)}x`;
+      streakElement.textContent = String(state.streak).padStart(2, '0');
+      nearMissesElement.textContent = state.nearMissCombo > 1
+        ? `${state.nearMissCount} · x${state.nearMissCombo}`
+        : String(state.nearMissCount);
+      streakElement.style.color = state.streakPulse > 0 ? '#e85b3f' : '';
+      coinsElement.textContent = String(state.coins);
+      skinCoinsElement.textContent = String(state.coins);
+      biomeElement.textContent = currentBiome().name;
+      const activeBoosts = [];
+      if (state.shieldTimer > 0) activeBoosts.push(`Shield ${Math.ceil(state.shieldTimer)}s`);
+      if (state.magnetTimer > 0) activeBoosts.push(`Magnet ${Math.ceil(state.magnetTimer)}s`);
+      if (state.slowTimer > 0) activeBoosts.push(`Slow ${Math.ceil(state.slowTimer)}s`);
+      if (state.dashTimer > 0) activeBoosts.push(`Dash ${Math.ceil(state.dashTimer)}s`);
+      boostElement.textContent = activeBoosts.join(' / ') || '—';
+    }
+
+    function draw() {
+      context.clearRect(0, 0, state.width, state.height);
+      drawBackground();
+      if (state.scenery) drawWorldDetails();
+      if (state.skyDetails) drawClouds();
+      drawLaneLabels();
+      drawGround('main');
+      if (state.coop) drawGround('opponent');
+      if (state.scenery) drawGroundDetails();
+      obstacles.forEach(drawObstacle);
+      powerups.forEach(drawPowerup);
+      if (state.skyDetails) stars.forEach(drawStar);
+      if (state.skyDetails) drawSpeedLines();
+      particles.forEach(drawParticle);
+      const playerSkin = state.online && state.networkPlayer === 2
+        ? remoteSkin
+        : { ...activeSkin('player1'), style: state.playerStyle };
+      const opponentSkin = state.online && state.networkPlayer === 1
+        ? remoteSkin
+        : { ...activeSkin('player2'), style: state.playerTwoStyle };
+      drawPlayer(player, playerSkin);
+      if (state.coop) drawPlayer(opponent, opponentSkin);
+      drawWeather();
+      if (state.biomeTransitionTimer > 0) drawBiomeTransition();
+      if (state.milestoneTimer > 0) drawMilestoneCallout();
+      if (state.online) {
+        drawPlayerName(player, state.networkPlayer === 2 ? remoteUsername : username());
+        drawPlayerName(opponent, state.networkPlayer === 1 ? remoteUsername : username());
+      }
+      if (state.showFps) drawFpsCounter();
+      if (state.nearMissPulse > 0) drawNearMissCallout();
+    }
+
+    function drawNearMissCallout() {
+      context.save();
+      context.globalAlpha = Math.min(1, state.nearMissPulse * 2);
+      context.fillStyle = 'rgba(7, 29, 32, .78)';
+      context.fillRect(state.width / 2 - 112, 38, 224, 34);
+      context.fillStyle = '#b7ffda';
+      context.font = '900 15px "Trebuchet MS", sans-serif';
+      context.textAlign = 'center';
+      context.fillText(`CLOSE CALL  +${10 * Math.max(1, state.nearMissCombo)}`, state.width / 2, 60);
+      context.restore();
+    }
+
+    function drawBiomeTransition() {
+      const progress = 1 - state.biomeTransitionTimer / 1.6;
+      const alpha = Math.min(1, state.biomeTransitionTimer * 2);
+      const lift = state.reducedMotion ? 0 : (1 - progress) * 10;
+      context.save();
+      context.globalAlpha = alpha;
+      context.fillStyle = 'rgba(25, 35, 34, .68)';
+      context.fillRect(state.width / 2 - 105, 38 + lift, 210, 34);
+      context.fillStyle = '#fff1c8';
+      context.font = '900 14px "Trebuchet MS", sans-serif';
+      context.textAlign = 'center';
+      context.fillText(`${state.biomeTransitionName.toUpperCase()} BIOME`, state.width / 2, 60 + lift);
+      context.restore();
+    }
+
+    function drawMilestoneCallout() {
+      const alpha = Math.min(1, state.milestoneTimer * 2);
+      context.save();
+      context.globalAlpha = alpha;
+      context.fillStyle = 'rgba(64, 43, 22, .82)';
+      context.fillRect(state.width / 2 - 125, 78, 250, 36);
+      context.fillStyle = '#ffd166';
+      context.font = '900 14px "Trebuchet MS", sans-serif';
+      context.textAlign = 'center';
+      context.fillText(`MILESTONE ${scoreText(state.milestoneScore)}  +10 COINS`, state.width / 2, 101);
+      context.restore();
+    }
+
+    function drawFpsCounter() {
+      context.save();
+      context.fillStyle = 'rgba(12, 24, 24, .78)';
+      context.fillRect(state.width - 84, 10, 72, 26);
+      context.fillStyle = '#d9ffb5';
+      context.font = '800 13px ui-monospace, monospace';
+      context.textAlign = 'right';
+      context.fillText(state.fps > 0 ? `${Math.round(state.fps)} FPS` : 'FPS --', state.width - 18, 28);
+      context.restore();
+    }
+
+    function drawPlayerName(actor, name) {
+      context.save();
+      context.fillStyle = 'rgba(37, 37, 33, .72)';
+      context.font = '800 10px "Trebuchet MS", sans-serif';
+      context.textAlign = 'center';
+      context.fillText(name, actor.x + actor.width / 2, actor.y - 8);
+      context.restore();
+    }
+
+    function addParticle(particle) {
+      if (state.reducedMotion || state.graphicsQuality === 'performance') return;
+      const particleLimit = state.graphicsQuality === 'high' ? 200 : 96;
+      if (particles.length >= particleLimit) particles.shift();
+      particles.push(particle);
+    }
+
+    function burstDust(actor, color) {
+      for (let index = 0; index < 10; index++) {
+        addParticle({ kind: 'dust', x: actor.x + actor.width / 2, y: actor.y + actor.height, velocityX: randomBetween(-85, 45), velocityY: randomBetween(-90, -20), size: randomBetween(2, 6), color, life: randomBetween(.25, .48) });
+      }
+    }
+
+    function burstStar(star, color) {
+      for (let index = 0; index < 12; index++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = randomBetween(35, 115);
+        addParticle({ x: star.x, y: star.y, velocityX: Math.cos(angle) * speed, velocityY: Math.sin(angle) * speed, size: randomBetween(2, 4), color, life: randomBetween(.3, .65) });
+      }
+    }
+
+    function drawParticle(particle) {
+      context.globalAlpha = Math.max(0, particle.life * 2);
+      context.fillStyle = particle.color;
+      if (particle.kind === 'dust') {
+        context.beginPath();
+        context.ellipse(particle.x, particle.y, particle.size * 1.5, particle.size * .75, 0, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        context.fillRect(particle.x, particle.y, particle.size, particle.size);
+      }
+      context.globalAlpha = 1;
+    }
+
+    function drawSpeedLines() {
+      if (!state.active || state.speed < 430 || state.reducedMotion || state.graphicsQuality === 'performance') return;
+      context.save();
+      context.lineWidth = 1;
+      const speedFactor = Math.min(1, (state.speed - 360) / 600);
+      const lineCount = Math.floor((state.speed - 360) / (state.motionBlur ? 25 : 35));
+      for (let index = 0; index < lineCount; index++) {
+        const x = (index * 97 + state.elapsed * state.speed * .4) % (state.width + 80) - 40;
+        const playerBuffer = 70;
+        const nearPlayer = Math.abs(x - player.x) < playerBuffer || (state.coop && Math.abs(x - opponent.x) < playerBuffer);
+        if (nearPlayer) continue;
+        const y = 45 + (index * 41) % Math.max(50, state.height * .55);
+        const lineLength = 22 + state.speed / 18;
+        const lineGradient = context.createLinearGradient(x, y, x + lineLength, y);
+        lineGradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        lineGradient.addColorStop(.45, `rgba(255, 255, 255, ${.1 + speedFactor * .16})`);
+        lineGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        context.strokeStyle = lineGradient;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x + lineLength, y);
+        context.stroke();
+      }
+      context.restore();
+    }
+
+    function drawWorldDetails() {
+      const detailColors = currentBiome().detail;
+      context.save();
+      worldDetails.forEach(detail => {
+        const x = (detail.x - state.elapsed * (18 + detail.kind * 4)) % (state.width + 80);
+        const screenX = x < -40 ? x + state.width + 80 : x;
+        const baseY = state.height * detail.y;
+        const color = detailColors[detail.tone];
+        context.fillStyle = color;
+        context.strokeStyle = color;
+        context.lineWidth = 2;
+        if (detail.kind === 0) {
+          context.fillRect(screenX, baseY, detail.size * .45, detail.size);
+          context.fillRect(screenX - detail.size * .28, baseY + detail.size * .25, detail.size * .3, detail.size * .18);
+          context.fillRect(screenX + detail.size * .4, baseY + detail.size * .48, detail.size * .3, detail.size * .18);
+        } else if (detail.kind === 1) {
+          context.beginPath();
+          context.ellipse(screenX, baseY + detail.size * .65, detail.size, detail.size * .35, 0, 0, Math.PI * 2);
+          context.fill();
+        } else if (detail.kind === 2) {
+          context.beginPath();
+          context.moveTo(screenX, baseY + detail.size);
+          context.lineTo(screenX + detail.size * .5, baseY);
+          context.lineTo(screenX + detail.size, baseY + detail.size);
+          context.closePath();
+          context.fill();
+        } else if (detail.kind === 3) {
+          context.strokeRect(screenX, baseY, detail.size, detail.size * .7);
+          context.beginPath();
+          context.moveTo(screenX, baseY);
+          context.lineTo(screenX + detail.size * .5, baseY - detail.size * .35);
+          context.lineTo(screenX + detail.size, baseY);
+          context.stroke();
+        } else {
+          context.fillRect(screenX, baseY + detail.size * .45, detail.size * .85, detail.size * .55);
+          context.fillRect(screenX + detail.size * .2, baseY, detail.size * .12, detail.size * .5);
+        }
+      });
+      context.restore();
+    }
+
+    function drawGroundDetails() {
+      context.save();
+      context.strokeStyle = 'rgba(111, 86, 64, .42)';
+      context.fillStyle = 'rgba(111, 86, 64, .5)';
+      groundDetails.forEach(detail => {
+        const x = (detail.x - state.elapsed * 28) % (state.width + 60);
+        const screenX = x < -30 ? x + state.width + 60 : x;
+        const playerBuffer = 85;
+        const nearPlayer = Math.abs(screenX - player.x) < playerBuffer || (state.coop && Math.abs(screenX - opponent.x) < playerBuffer);
+        if (nearPlayer) return;
+        const y = groundY('main') + 18 + (detail.x % 24);
+        if (detail.kind === 0) {
+          context.beginPath();
+          context.moveTo(screenX, y);
+          context.lineTo(screenX + detail.width, y + 3);
+          context.stroke();
+        } else if (detail.kind === 1) {
+          context.beginPath();
+          context.ellipse(screenX, y, detail.width * .35, 3, 0, 0, Math.PI * 2);
+          context.fill();
+        } else {
+          context.fillRect(screenX, y - 5, 3, 5);
+          context.fillRect(screenX + 5, y - 3, 2, 3);
+        }
+      });
+      context.restore();
+    }
+
+    function drawBackground() {
+      const biome = currentBiome();
+      const gradientKey = `${biome.name}:${state.width}:${state.height}`;
+      if (!state.cachedBackground || state.cachedBackground.key !== gradientKey) {
+        const gradient = context.createLinearGradient(0, 0, 0, state.height);
+        gradient.addColorStop(0, biome.sky[0]);
+        gradient.addColorStop(.7, biome.sky[1]);
+        gradient.addColorStop(1, biome.sky[2]);
+        state.cachedBackground = { key: gradientKey, gradient };
+      }
+      const gradient = state.cachedBackground.gradient;
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, state.width, state.height);
+      if (state.biomeTransitionTimer > 0 && !state.reducedMotion) {
+        const previousBiome = biomes.find(item => item.name === state.biomeTransitionFrom);
+        if (previousBiome) {
+          const previousGradient = context.createLinearGradient(0, 0, 0, state.height);
+          previousGradient.addColorStop(0, previousBiome.sky[0]);
+          previousGradient.addColorStop(.7, previousBiome.sky[1]);
+          previousGradient.addColorStop(1, previousBiome.sky[2]);
+          context.save();
+          context.globalAlpha = state.biomeTransitionTimer / 1.6;
+          context.fillStyle = previousGradient;
+          context.fillRect(0, 0, state.width, state.height);
+          context.restore();
+        }
+      }
+      const scenePhoto = scenePhotos[biome.name];
+      if (state.scenePhotos && scenePhoto?.complete && scenePhoto.naturalWidth > 0) {
+        const sourceWidth = scenePhoto.naturalWidth * .9;
+        const sourceX = state.reducedMotion
+          ? (scenePhoto.naturalWidth - sourceWidth) / 2
+          : (scenePhoto.naturalWidth - sourceWidth) * (.5 + Math.sin(state.elapsed * .12) * .5);
+        context.save();
+        context.globalAlpha = state.graphicsQuality === 'performance' ? .16 : state.graphicsQuality === 'balanced' ? .24 : .3;
+        context.drawImage(scenePhoto, sourceX, 0, sourceWidth, scenePhoto.naturalHeight * .44, 0, 0, state.width, state.height * .64);
+        context.restore();
+      }
+      const sunX = state.width * .82;
+      const sunY = state.height * .2;
+      if (!state.reducedMotion) {
+        context.fillStyle = 'rgba(255, 227, 166, .13)';
+        context.beginPath();
+        context.arc(sunX, sunY, 62 + Math.sin(state.elapsed * 1.2) * 2, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.fillStyle = biome.sun;
+      context.beginPath();
+      context.arc(sunX, sunY, 34, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = 'rgba(255, 248, 218, .24)';
+      context.lineWidth = 2;
+      context.beginPath();
+      context.arc(sunX, sunY, 42, 0, Math.PI * 2);
+      context.stroke();
+      context.fillStyle = biome.detail[0];
+      context.globalAlpha = .26;
+      context.beginPath();
+      context.moveTo(0, state.height * .66);
+      context.lineTo(state.width * .16, state.height * .47);
+      context.lineTo(state.width * .32, state.height * .64);
+      context.lineTo(state.width * .53, state.height * .49);
+      context.lineTo(state.width * .72, state.height * .65);
+      context.lineTo(state.width, state.height * .5);
+      context.lineTo(state.width, state.height * .76);
+      context.lineTo(0, state.height * .76);
+      context.closePath();
+      context.fill();
+      context.globalAlpha = 1;
+      context.fillStyle = biome.detail[1];
+      context.globalAlpha = .18;
+      context.beginPath();
+      context.moveTo(0, state.height * .73);
+      context.lineTo(state.width * .22, state.height * .58);
+      context.lineTo(state.width * .42, state.height * .72);
+      context.lineTo(state.width * .68, state.height * .56);
+      context.lineTo(state.width, state.height * .72);
+      context.lineTo(state.width, state.height * .8);
+      context.lineTo(0, state.height * .8);
+      context.closePath();
+      context.fill();
+      context.globalAlpha = 1;
+      if (biome.name === 'Oasis') {
+        const shimmer = state.reducedMotion ? 0 : Math.sin(state.elapsed * 2) * 2;
+        context.fillStyle = 'rgba(67, 159, 159, .25)';
+        context.beginPath();
+        context.ellipse(state.width * .7, state.height * .69, 48 + shimmer, 5, 0, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = 'rgba(226, 255, 235, .62)';
+        context.beginPath();
+        context.moveTo(state.width * .7 - 24, state.height * .69);
+        context.lineTo(state.width * .7 + 24, state.height * .69);
+        context.stroke();
+      }
+      if (biome.name === 'Moonlit' && state.skyDetails) {
+        context.fillStyle = 'rgba(255, 255, 220, .78)';
+        for (let index = 0; index < 26; index++) {
+          const x = (index * 83 + 37) % state.width;
+          const y = (index * 47 + 19) % Math.max(50, state.height * .45);
+          const twinkle = state.reducedMotion ? .8 : .55 + Math.sin(state.elapsed * 2 + index) * .25;
+          context.globalAlpha = twinkle;
+          context.fillRect(x, y, index % 5 === 0 ? 3 : 2, index % 5 === 0 ? 3 : 2);
+        }
+        context.globalAlpha = 1;
+      }
+      if (state.skyDetails && !state.reducedMotion && state.graphicsQuality !== 'performance') {
+        const shootingX = (state.elapsed * 280) % (state.width + 90) - 45;
+        const shootingY = state.height * (.12 + (Math.sin(state.elapsed * .17) + 1) * .09);
+        context.strokeStyle = 'rgba(255, 246, 209, .48)';
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(shootingX, shootingY);
+        context.lineTo(shootingX - 18, shootingY - 5);
+        context.stroke();
+      }
+      if (biome.name === 'Canyon') {
+        context.fillStyle = 'rgba(128, 62, 54, .24)';
+        context.fillRect(0, state.height * .57, state.width * .08, state.height * .19);
+        context.fillRect(state.width * .88, state.height * .52, state.width * .12, state.height * .24);
+        if (state.skyDetails && !state.reducedMotion && state.graphicsQuality !== 'performance') {
+          context.strokeStyle = 'rgba(83, 61, 58, .48)';
+          context.lineWidth = 1.5;
+          for (let bird = 0; bird < 3; bird++) {
+            const x = (state.elapsed * 16 + bird * 73) % (state.width + 30) - 15;
+            const y = state.height * (.24 + bird * .045);
+            context.beginPath();
+            context.moveTo(x - 6, y);
+            context.quadraticCurveTo(x - 3, y - 4, x, y);
+            context.quadraticCurveTo(x + 3, y - 4, x + 6, y);
+            context.stroke();
+          }
+        }
+      }
+      if (biome.name === 'Redwood') {
+        context.fillStyle = 'rgba(32, 68, 51, .28)';
+        for (let tree = 0; tree < 7; tree++) {
+          const x = ((tree * 197 + 40 - state.elapsed * 12) % (state.width + 90) + state.width + 90) % (state.width + 90) - 45;
+          const y = state.height * (.55 + (tree % 3) * .035);
+          context.fillRect(x, y, 7 + tree % 3, state.height * .22);
+          context.beginPath();
+          context.moveTo(x - 24, y + 22);
+          context.lineTo(x + 4, y - 30 - (tree % 2) * 12);
+          context.lineTo(x + 30, y + 22);
+          context.closePath();
+          context.fill();
+        }
+      }
+      if (biome.name === 'Crystal' && state.graphicsQuality !== 'performance') {
+        context.fillStyle = 'rgba(235, 248, 255, .28)';
+        for (let shard = 0; shard < 9; shard++) {
+          const x = (shard * 137 + 41) % state.width;
+          const y = state.height * (.5 + (shard % 3) * .045);
+          const size = 8 + shard % 5 * 3;
+          context.beginPath();
+          context.moveTo(x, y + size);
+          context.lineTo(x + size * .35, y - size);
+          context.lineTo(x + size, y + size);
+          context.closePath();
+          context.fill();
+        }
+      }
+      if (biome.name === 'Salt Flats') {
+        context.strokeStyle = 'rgba(255, 255, 255, .26)';
+        context.lineWidth = 2;
+        for (let ripple = 0; ripple < 5; ripple++) {
+          const y = state.height * (.63 + ripple * .025);
+          context.beginPath();
+          context.moveTo(state.width * .42, y);
+          context.quadraticCurveTo(state.width * .62, y - 4, state.width * .82, y);
+          context.stroke();
+        }
+      }
+      if (state.glitchTimer > 0) {
+        context.fillStyle = 'rgba(232, 91, 63, .09)';
+        context.fillRect(0, 0, state.width, state.height);
+        context.fillStyle = 'rgba(255, 255, 255, .14)';
+        if (!state.reducedMotion && state.graphicsQuality !== 'performance') {
+          for (let line = 0; line < 6; line++) {
+            const y = (line * 61 + state.elapsed * 24) % state.height;
+            context.fillRect((line * 83) % state.width, y, state.width * .16, 2);
+          }
+        }
+      }
+      if (state.scareTimer > 0) {
+        const pulse = state.reducedMotion ? .16 : .18 + Math.sin(state.elapsed * 1.3) * .035;
+        context.save();
+        context.fillStyle = 'rgba(8, 6, 8, .82)';
+        context.fillRect(-10, -10, state.width + 20, state.height + 20);
+        context.fillStyle = `rgba(190, 35, 38, ${pulse})`;
+        context.fillRect(0, state.height * .18, state.width, state.height * .64);
+        context.save();
+        context.fillStyle = '#fff0e3';
+        context.font = `900 ${Math.max(30, state.width * .09)}px Georgia, serif`;
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText('THE DESERT IS WATCHING', state.width / 2, state.height / 2 - 16);
+        context.font = '900 14px Trebuchet MS, sans-serif';
+        context.fillText('CHEATER BREACH // RUN', state.width / 2, state.height / 2 + 34);
+        context.restore();
+        context.restore();
+      }
+    }
+
+    function drawClouds() {
+      context.fillStyle = 'rgba(255, 255, 255, .63)';
+      clouds.forEach(cloud => {
+        const drift = state.reducedMotion ? 0 : state.elapsed * 8 * cloud.scale;
+        const x = cloud.x * state.width - drift % (state.width + 100);
+        const y = cloud.y * state.height;
+        const size = 25 * cloud.scale;
+        context.fillStyle = 'rgba(55, 87, 87, .08)';
+        context.beginPath();
+        context.ellipse(x + size * .5, y + size * .2, size * .85, size * .2, 0, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = 'rgba(255, 255, 255, .63)';
+        context.beginPath();
+        context.arc(x, y, size * .5, Math.PI, 0);
+        context.arc(x + size * .55, y, size * .7, Math.PI, 0);
+        context.arc(x + size * 1.2, y, size * .42, Math.PI, 0);
+        context.fill();
+      });
+    }
+
+    function drawLaneLabels() {
+      if (!state.coop) return;
+      context.save();
+      context.font = '800 10px Trebuchet MS, sans-serif';
+      context.letterSpacing = '1px';
+      context.fillStyle = 'rgba(255, 255, 255, .72)';
+      context.fillText('PLAYER 1', 14, 22);
+      context.fillText('PLAYER 2', state.width / 2 + 14, 22);
+      context.strokeStyle = 'rgba(255, 255, 255, .5)';
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(state.width / 2, 0);
+      context.lineTo(state.width / 2, state.height);
+      context.stroke();
+      context.restore();
+    }
+
+    function drawGround(lane = 'main') {
+      const y = groundY(lane);
+      context.strokeStyle = '#826f5d';
+      context.lineWidth = 2;
+      context.beginPath();
+      const bounds = laneBounds(lane);
+      context.moveTo(bounds.left, y + 1);
+      context.lineTo(bounds.left + bounds.width, y + 1);
+      context.stroke();
+      context.strokeStyle = 'rgba(130, 111, 93, .45)';
+      context.lineWidth = 1;
+      for (let x = bounds.left - state.groundOffset; x < bounds.left + bounds.width; x += 40) {
+        context.beginPath();
+        context.moveTo(x, y + 11);
+        context.lineTo(x + 18, y + 11);
+        context.stroke();
+      }
+    }
+
+    function drawPlayer(actor, skin) {
+      const x = actor.x;
+      const walkPhase = actor.grounded && !state.reducedMotion ? state.elapsed * 12 : 0;
+      const step = actor.ducking ? 0 : Math.sin(walkPhase) * 4.5;
+      const armSwing = actor.ducking ? 0 : Math.sin(walkPhase + Math.PI / 2) * 4;
+      const bodyBob = actor.grounded && !state.reducedMotion ? Math.abs(Math.sin(walkPhase)) * 2.5 : 0;
+      const y = actor.y + (actor.ducking ? 15 : 0) - bodyBob;
+      const style = skin.style || state.playerStyle;
+
+      const lane = actor === opponent ? 'opponent' : 'main';
+      const jumpHeight = Math.max(0, groundY(lane) - actor.height - actor.y);
+      context.fillStyle = `rgba(27, 38, 34, ${Math.max(.06, .2 - jumpHeight / 500)})`;
+      context.beginPath();
+      context.ellipse(x + actor.width / 2, groundY(lane) + 2, Math.max(8, 18 - jumpHeight / 8), 3, 0, 0, Math.PI * 2);
+      context.fill();
+      if (actor === player && state.dashTimer > 0) {
+        context.save();
+        context.globalAlpha = .45 + Math.sin(state.elapsed * 24) * .15;
+        context.strokeStyle = '#ffd166';
+        context.lineWidth = 3;
+        context.beginPath();
+        context.ellipse(x + actor.width / 2, y + actor.height / 2, actor.width * .8, actor.height * .65, 0, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+      }
+      drawMotionTrail(actor, skin, x, y, step, armSwing, style);
+      if (style === 'blocky') {
+        drawVoxelRunner(x, y, actor, skin, step, armSwing);
+        return;
+      }
+      context.fillStyle = 'rgba(255, 255, 255, .14)';
+      context.fillRect(x + 10, y + 12, 3, actor.ducking ? 13 : 21);
+      let suitFill = skin.suit;
+      if (state.graphicsQuality === 'high') {
+        suitFill = context.createLinearGradient(x + 8, y + 5, x + 34, y + 40);
+        suitFill.addColorStop(0, skin.suit);
+        suitFill.addColorStop(.58, skin.suit);
+        suitFill.addColorStop(1, 'rgba(16, 24, 24, .42)');
+      }
+      context.fillStyle = suitFill;
+      context.fillRect(x + 8, y + 11, 23, actor.ducking ? 18 : 29);
+      context.fillRect(x + 15, y + 5, 16, 14);
+      context.fillRect(x + 29, y + 16, 8, 8);
+      context.fillRect(x + 2 + armSwing, y + 19, 10, 7);
+      context.fillRect(x + 29 - armSwing, y + 16, 8, 8);
+      context.fillRect(x + 7 + step, y + (actor.ducking ? 29 : 38), 7, 8);
+      context.fillRect(x + 25 - step, y + (actor.ducking ? 29 : 38), 7, 8);
+      if (style === 'armored') {
+        context.fillStyle = skin.accent;
+        context.fillRect(x + 11, y + 14, 17, 5);
+        context.fillRect(x + 5 + armSwing, y + 18, 8, 5);
+        context.fillRect(x + 28 - armSwing, y + 17, 8, 5);
+        context.fillRect(x + 7 + step, y + 39, 8, 4);
+        context.fillRect(x + 25 - step, y + 39, 8, 4);
+      }
+      context.fillStyle = skin.accent;
+      context.fillRect(x + 24, y + 9, 4, 4);
+      context.fillStyle = skin.accent;
+      if (skin.accessory === 'visor') context.fillRect(x + 13, y + 7, 16, 4);
+      if (skin.accessory === 'crown') {
+        context.beginPath();
+        context.moveTo(x + 14, y + 5);
+        context.lineTo(x + 17, y - 2);
+        context.lineTo(x + 21, y + 4);
+        context.lineTo(x + 25, y - 2);
+        context.lineTo(x + 29, y + 5);
+        context.closePath();
+        context.fill();
+      }
+      if (skin.accessory === 'antenna') {
+        context.fillRect(x + 21, y - 5, 2, 10);
+        context.fillRect(x + 20, y - 7, 4, 3);
+      }
+    }
+
+    function drawVoxelRunner(x, y, actor, skin, step, armSwing) {
+      const px = Math.round(x / 2) * 2;
+      const py = Math.round(y / 2) * 2;
+      const headX = px + 6;
+      const headY = py + (actor.ducking ? 5 : 1);
+      const bodyY = py + (actor.ducking ? 11 : 20);
+      const armOffset = Math.round(armSwing / 2) * 2;
+      const legOffset = Math.round(step / 2) * 2;
+      const skinTone = actor === player ? '#c08b68' : '#d09b79';
+      const hair = actor === player ? '#35271f' : '#57402e';
+      const pants = actor === player ? '#4b4d86' : '#5a463d';
+      const boot = '#393735';
+      const torsoHeight = actor.ducking ? 9 : 15;
+      const limbHeight = actor.ducking ? 10 : 16;
+
+      context.save();
+      context.imageSmoothingEnabled = false;
+
+      context.fillStyle = hair;
+      context.fillRect(headX, headY, 20, actor.ducking ? 13 : 18);
+      context.fillStyle = skinTone;
+      context.fillRect(headX + 2, headY + 5, 16, actor.ducking ? 8 : 11);
+      context.fillStyle = 'rgba(255, 226, 190, .32)';
+      context.fillRect(headX + 2, headY + 5, 3, actor.ducking ? 8 : 11);
+      context.fillStyle = 'rgba(40, 27, 21, .22)';
+      context.fillRect(headX + 15, headY + 5, 3, actor.ducking ? 8 : 11);
+      context.fillStyle = hair;
+      context.fillRect(headX, headY, 20, 5);
+      context.fillRect(headX, headY + 3, 3, 5);
+      context.fillStyle = skin.accent;
+      context.fillRect(headX + 5, headY + 8, 4, 3);
+      context.fillRect(headX + 13, headY + 8, 4, 3);
+      context.fillStyle = '#f3eee1';
+      context.fillRect(headX + 5, headY + 8, 2, 3);
+      context.fillRect(headX + 13, headY + 8, 2, 3);
+      context.fillStyle = '#302a28';
+      context.fillRect(headX + 7, headY + 8, 2, 3);
+      context.fillRect(headX + 15, headY + 8, 2, 3);
+      context.fillStyle = '#916449';
+      context.fillRect(headX + 9, headY + 11, 4, 2);
+      context.fillRect(headX + 8, headY + 14, 7, 2);
+
+      context.fillStyle = skin.suit;
+      context.fillRect(px + 4, bodyY, 24, torsoHeight);
+      context.fillStyle = 'rgba(255, 255, 255, .18)';
+      context.fillRect(px + 6, bodyY + 2, 3, Math.max(3, torsoHeight - 4));
+      context.fillRect(px + 10, bodyY + 2, 2, 3);
+      context.fillRect(px + 20, bodyY + 7, 3, 2);
+      context.fillStyle = 'rgba(18, 24, 23, .22)';
+      context.fillRect(px + 25, bodyY + 2, 3, Math.max(3, torsoHeight - 2));
+      context.fillStyle = skin.accent;
+      context.fillRect(px + 14, bodyY + 3, 4, 3);
+
+      context.fillStyle = skinTone;
+      context.fillRect(px, bodyY + armOffset, 6, limbHeight);
+      context.fillRect(px + 28, bodyY - armOffset, 6, limbHeight);
+      context.fillStyle = 'rgba(57, 39, 31, .18)';
+      context.fillRect(px + 4, bodyY + armOffset + 2, 2, limbHeight - 3);
+      context.fillRect(px + 28, bodyY - armOffset + 2, 2, limbHeight - 3);
+
+      const legsY = bodyY + torsoHeight;
+      if (actor.ducking) {
+        context.fillStyle = pants;
+        context.fillRect(px + 7, legsY, 10, 5);
+        context.fillRect(px + 18, legsY, 10, 5);
+        context.fillStyle = boot;
+        context.fillRect(px + 6, legsY + 5, 11, 3);
+        context.fillRect(px + 18, legsY + 5, 11, 3);
+      } else {
+        context.fillStyle = pants;
+        context.fillRect(px + 7 + legOffset, legsY, 9, 8);
+        context.fillRect(px + 18 - legOffset, legsY, 9, 8);
+        context.fillStyle = 'rgba(255, 255, 255, .14)';
+        context.fillRect(px + 9 + legOffset, legsY + 2, 3, 3);
+        context.fillRect(px + 20 - legOffset, legsY + 2, 3, 3);
+        context.fillStyle = boot;
+        context.fillRect(px + 6 + legOffset, legsY + 8, 10, 3);
+        context.fillRect(px + 18 - legOffset, legsY + 8, 10, 3);
+      }
+
+      if (skin.accessory === 'visor') {
+        context.fillStyle = skin.accent;
+        context.fillRect(headX + 3, headY + 7, 16, 3);
+      } else if (skin.accessory === 'crown') {
+        context.fillStyle = skin.accent;
+        context.fillRect(headX + 3, headY - 3, 4, 4);
+        context.fillRect(headX + 8, headY - 5, 4, 6);
+        context.fillRect(headX + 13, headY - 3, 4, 4);
+      } else if (skin.accessory === 'antenna') {
+        context.fillStyle = skin.accent;
+        context.fillRect(headX + 10, headY - 5, 3, 5);
+        context.fillRect(headX + 8, headY - 8, 6, 3);
+      }
+      context.restore();
+    }
+
+    function drawMotionTrail(actor, skin, x, y, step, armSwing, style) {
+      if (!state.motionBlur || state.graphicsQuality === 'performance' || state.reducedMotion || !state.active) return;
+      const speedFactor = Math.min(1, Math.max(.18, (state.speed - 340) / 600));
+      const dashBoost = actor === player && state.dashTimer > 0 ? 14 : 0;
+      const trailLength = 22 + speedFactor * 34 + dashBoost;
+      const torsoHeight = actor.ducking ? 18 : 29;
+      context.save();
+
+      const haze = context.createLinearGradient(x - trailLength, y + 20, x + 10, y + 20);
+      haze.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      haze.addColorStop(.7, skin.suit);
+      haze.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      context.globalAlpha = .16 * speedFactor;
+      context.filter = 'blur(5px)';
+      context.fillStyle = haze;
+      context.fillRect(x - trailLength, y + 12, trailLength + 10, actor.ducking ? 13 : 21);
+      context.filter = 'none';
+
+      context.fillStyle = skin.suit;
+      for (let index = 3; index > 0; index--) {
+        const offset = -index * (5 + speedFactor * 4);
+        context.globalAlpha = speedFactor * (.08 / index);
+        if (style === 'blocky') {
+          context.fillRect(x + offset + 9, y + 12, 25, torsoHeight);
+          context.fillRect(x + offset + 14, y + 2, 20, 17);
+          context.fillRect(x + offset + 1 + armSwing, y + 17, 10, 12);
+          context.fillRect(x + offset + 7 + step, y + (actor.ducking ? 29 : 38), 10, 8);
+          context.fillRect(x + offset + 25 - step, y + (actor.ducking ? 29 : 38), 10, 8);
+        } else {
+          context.fillRect(x + offset + 8, y + 11, 23, torsoHeight);
+          context.fillRect(x + offset + 15, y + 5, 16, 14);
+          context.fillRect(x + offset + 2 + armSwing, y + 19, 10, 7);
+          context.fillRect(x + offset + 7 + step, y + (actor.ducking ? 29 : 38), 7, 8);
+          context.fillRect(x + offset + 25 - step, y + (actor.ducking ? 29 : 38), 7, 8);
+        }
+      }
+      context.restore();
+    }
+
+    function drawObstacle(obstacle) {
+      context.fillStyle = obstacle.fly ? '#5c443f' : '#2e3933';
+      if (obstacle.fly) {
+        const centerX = obstacle.x + obstacle.width / 2;
+        const centerY = obstacle.y + 11 + (state.reducedMotion ? 0 : Math.sin(state.elapsed * 7 + obstacle.x * .04) * 2);
+        const wingAngle = state.reducedMotion ? 0 : Math.sin(state.elapsed * 15 + obstacle.x * .03) * .55;
+        context.save();
+        if (state.graphicsQuality === 'high' && !state.reducedMotion) {
+          context.shadowColor = '#e09a9a';
+          context.shadowBlur = 7;
+        }
+        context.translate(centerX, centerY);
+        context.fillRect(-obstacle.width * .28, -5, obstacle.width * .56, 10);
+        context.save();
+        context.rotate(wingAngle);
+        context.fillRect(-obstacle.width * .48, -4, obstacle.width * .25, 7);
+        context.restore();
+        context.save();
+        context.rotate(-wingAngle);
+        context.fillRect(obstacle.width * .23, -4, obstacle.width * .25, 7);
+        context.restore();
+        context.fillRect(-2, -10, 4, 13);
+        context.fillStyle = '#f5d276';
+        context.fillRect(obstacle.width * .08, -2, 2, 2);
+        context.restore();
+        return;
+      }
+      const kind = obstacle.kind || 'cactus';
+      if (kind === 'boulder' || kind === 'tumbleweed') {
+        const centerX = obstacle.x + obstacle.width / 2;
+        const centerY = obstacle.y + obstacle.height / 2;
+        context.save();
+        context.translate(centerX, centerY);
+        if (!state.reducedMotion) context.rotate(state.elapsed * (kind === 'boulder' ? 1.8 : 3.2));
+        if (kind === 'boulder') {
+          const stone = context.createRadialGradient(-obstacle.width * .16, -obstacle.height * .2, 2, 0, 0, obstacle.width * .58);
+          stone.addColorStop(0, '#b8a48a');
+          stone.addColorStop(.58, '#88745f');
+          stone.addColorStop(1, '#51483e');
+          context.fillStyle = stone;
+          context.beginPath();
+          context.ellipse(0, 0, obstacle.width * .48, obstacle.height * .48, 0, 0, Math.PI * 2);
+          context.fill();
+          context.strokeStyle = 'rgba(48, 39, 31, .48)';
+          context.lineWidth = 2;
+          context.beginPath();
+          context.moveTo(-obstacle.width * .2, -obstacle.height * .24);
+          context.lineTo(-obstacle.width * .04, -obstacle.height * .02);
+          context.lineTo(-obstacle.width * .16, obstacle.height * .24);
+          context.moveTo(obstacle.width * .12, -obstacle.height * .32);
+          context.lineTo(obstacle.width * .03, -obstacle.height * .1);
+          context.lineTo(obstacle.width * .25, obstacle.height * .16);
+          context.stroke();
+        } else {
+          context.strokeStyle = '#9b6840';
+          context.lineWidth = 3;
+          context.beginPath();
+          context.ellipse(0, 0, obstacle.width * .44, obstacle.height * .44, 0, 0, Math.PI * 2);
+          context.moveTo(-obstacle.width * .38, -obstacle.height * .3);
+          context.lineTo(obstacle.width * .38, obstacle.height * .3);
+          context.moveTo(obstacle.width * .38, -obstacle.height * .3);
+          context.lineTo(-obstacle.width * .38, obstacle.height * .3);
+          context.moveTo(-obstacle.width * .45, 0);
+          context.lineTo(obstacle.width * .45, 0);
+          context.stroke();
+          context.fillStyle = '#b9824f';
+          context.beginPath();
+          context.arc(0, 0, Math.min(obstacle.width, obstacle.height) * .13, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+        return;
+      }
+      context.fillRect(obstacle.x + 7, obstacle.y, obstacle.width - 10, obstacle.height);
+      context.fillRect(obstacle.x, obstacle.y + obstacle.height * .35, obstacle.width, 7);
+      if (obstacle.tall) {
+        context.fillRect(obstacle.x + obstacle.width - 4, obstacle.y + 10, 8, 18);
+        context.fillRect(obstacle.x - 2, obstacle.y + 23, 7, 14);
+      } else {
+        context.fillRect(obstacle.x + 5, obstacle.y - 7, 7, 12);
+      }
+    }
+
+    function drawPowerup(powerup) {
+      const colors = { shield: '#3984c6', magnet: '#ae61c9', slow: '#399b68', dash: '#d99b18' };
+      context.save();
+      const pulse = state.reducedMotion ? 1 : 1 + Math.sin(state.elapsed * 5 + powerup.x) * .12;
+      context.globalAlpha = .23;
+      context.fillStyle = colors[powerup.type];
+      context.beginPath();
+      context.arc(powerup.x, powerup.y, powerup.radius * 1.75 * pulse, 0, Math.PI * 2);
+      context.fill();
+      context.globalAlpha = 1;
+      context.strokeStyle = 'rgba(255, 255, 255, .72)';
+      context.lineWidth = 1;
+      context.beginPath();
+      context.arc(powerup.x, powerup.y, powerup.radius * 1.2, 0, Math.PI * 2);
+      context.stroke();
+      context.fillStyle = colors[powerup.type];
+      context.beginPath();
+      context.arc(powerup.x, powerup.y, powerup.radius, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = '#ffffff';
+      context.font = '900 12px Trebuchet MS, sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      const labels = { shield: 'S', magnet: 'M', slow: 'T', dash: 'D' };
+      context.fillText(labels[powerup.type], powerup.x, powerup.y);
+      context.restore();
+    }
+
+    function drawStar(star) {
+      context.save();
+      context.translate(star.x, star.y);
+      if (!state.reducedMotion) context.rotate(state.elapsed * 3);
+      context.fillStyle = 'rgba(255, 220, 126, .26)';
+      context.beginPath();
+      context.arc(0, 0, star.radius * 1.9, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = '#f4b342';
+      context.beginPath();
+      for (let point = 0; point < 10; point++) {
+        const radius = point % 2 ? star.radius * .42 : star.radius;
+        const angle = -Math.PI / 2 + point * Math.PI / 5;
+        context.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+      }
+      context.closePath();
+      context.fill();
+      context.fillStyle = 'rgba(255, 255, 255, .72)';
+      context.fillRect(-1, -star.radius * .55, 2, star.radius * 1.1);
+      context.restore();
+    }
+
+    function toggleMode() {
+      if (state.online) return;
+      state.coop = !state.coop;
+      state.ai = false;
+      reset();
+    }
+
+    function toggleAI() {
+      if (state.online) return;
+      if (!state.ai) {
+        state.ai = true;
+        state.coop = true;
+      } else if (state.aiDifficulty < aiDifficultyNames.length - 1) {
+        state.aiDifficulty += 1;
+      } else {
+        state.ai = false;
+        state.aiDifficulty = 0;
+      }
+      reset();
+    }
+
+    function sampleGraphicsQuality(delta) {
+      if (state.graphicsQuality !== 'auto' || !state.active || state.paused) return;
+      state.frameSampleTime += delta;
+      state.frameSampleCount += 1;
+      if (state.frameSampleTime < 2) return;
+      const averageFrameTime = state.frameSampleTime / state.frameSampleCount;
+      const nextScale = averageFrameTime > 1 / 48
+        ? Math.max(.65, state.qualityScale - .12)
+        : averageFrameTime < 1 / 57
+          ? Math.min(1, state.qualityScale + .04)
+          : state.qualityScale;
+      state.frameSampleTime = 0;
+      state.frameSampleCount = 0;
+      if (Math.abs(nextScale - state.qualityScale) >= .08) {
+        state.qualityScale = nextScale;
+        resize();
+      }
+    }
+
+    function loop(timestamp) {
+      const frameDuration = (timestamp - state.lastTime) / 1000;
+      const delta = Math.min(frameDuration || 0, .05);
+      state.lastTime = timestamp;
+      if (frameDuration > 0 && frameDuration < 1) {
+        state.fpsElapsed += frameDuration;
+        state.fpsFrames += 1;
+        if (state.fpsElapsed >= .5) {
+          state.fps = state.fpsFrames / state.fpsElapsed;
+          state.fpsElapsed = 0;
+          state.fpsFrames = 0;
+        }
+      }
+      if (state.online && onlineRunStarted && !state.active && !state.gameOver && !state.paused) start();
+      if (state.active && !state.paused && !isLandscapeBlocked()) {
+        sampleGraphicsQuality(delta);
+        update(delta);
+        draw();
+        state.lastCanvasDraw = timestamp;
+      } else if (state.lastCanvasDraw === 0 || timestamp - state.lastCanvasDraw > 100) {
+        draw();
+        state.lastCanvasDraw = timestamp;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') {
+        event.preventDefault();
+        if (state.active && state.touchAction === 'duck') {
+          canvas.setPointerCapture(event.pointerId);
+          duck(localActor(), true);
+        } else {
+          jump(localActor());
+        }
+        return;
+      }
+      jump(localActor());
+    });
+    const releaseCanvasDuck = event => {
+      if (event.pointerType === 'touch') duck(localActor(), false);
+    };
+    canvas.addEventListener('pointerup', releaseCanvasDuck);
+    canvas.addEventListener('pointercancel', releaseCanvasDuck);
+    canvas.addEventListener('lostpointercapture', releaseCanvasDuck);
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    restartButton.addEventListener('click', () => {
+      if (state.online) {
+        if (state.networkPlayer !== 1 || !networkConnection?.open) {
+          setOnlineStatus('Only the party leader can restart the run');
+          return;
+        }
+        networkConnection.send({ type: 'restart' });
+        reset();
+        start();
+        return;
+      }
+      reset();
+    });
+    pauseButton.addEventListener('click', togglePause);
+    startRunButton.addEventListener('click', () => {
+      if (state.online) {
+        if (state.networkPlayer !== 1 || !remoteReady || !networkConnection?.open) {
+          setOnlineStatus('Waiting for the party leader and player 2 to be ready');
+          return;
+        }
+        state.biomeChoice = biomeSelect.value;
+        state.weatherChoice = weatherSelect.value;
+        state.worldConfigured = true;
+        onlineRunStarted = true;
+        worldPicker.classList.add('hidden');
+        networkConnection.send({
+          type: 'start',
+          biome: state.biomeChoice,
+          weather: state.weatherChoice
+        });
+        reset();
+        start();
+        setOnlineStatus('Party run started');
+        updateOnlineControls();
+        return;
+      }
+      state.biomeChoice = biomeSelect.value;
+      state.weatherChoice = weatherSelect.value;
+      state.worldConfigured = true;
+      worldPicker.classList.add('hidden');
+      reset();
+      start();
+    });
+    window.addEventListener('keydown', event => {
+      if (event.code === 'F3') {
+        event.preventDefault();
+        state.showFps = !state.showFps;
+        draw();
+        return;
+      }
+      if (event.target instanceof HTMLElement && event.target.closest('input, select, textarea, button, [contenteditable="true"]') && event.code !== 'Escape') return;
+      if (!worldPicker.classList.contains('hidden')) {
+        if (event.code === 'Space' || event.code === 'Enter') {
+          event.preventDefault();
+          startRunButton.click();
+        }
+        return;
+      }
+      if (event.code === 'Escape') {
+        event.preventDefault();
+        if (!fullscreenPicker.classList.contains('hidden')) hideFullscreenPicker();
+        else togglePause();
+        return;
+      }
+      if (state.paused && (event.code === 'Space' || event.code === 'KeyW')) {
+        event.preventDefault();
+        togglePause();
+        return;
+      }
+      if (state.online) {
+        const actor = localActor();
+        if (event.code === 'Space' || event.code === 'KeyW' || event.code === 'ArrowUp') {
+          event.preventDefault();
+          jump(actor);
+        }
+        if (event.code === 'KeyS' || event.code === 'ArrowDown') duck(actor, true);
+        return;
+      }
+      if (event.code === 'Space' || event.code === 'KeyW') {
+        event.preventDefault();
+        jump(player);
+      }
+      if (event.code === 'KeyS') duck(player, true);
+      if (!state.ai && event.code === 'ArrowUp') {
+        event.preventDefault();
+        jump(opponent);
+      }
+      if (!state.ai && event.code === 'ArrowDown') duck(opponent, true);
+    });
+    window.addEventListener('keyup', event => {
+      if (state.online && (event.code === 'KeyS' || event.code === 'ArrowDown')) {
+        duck(localActor(), false);
+        return;
+      }
+      if (event.code === 'KeyS') duck(player, false);
+      if (!state.ai && event.code === 'ArrowDown') duck(opponent, false);
+    });
+
+    function bindTouchControls(jumpButtonId, duckButtonId, actor, enabled = () => true) {
+      const jumpButton = document.getElementById(jumpButtonId);
+      const duckButton = document.getElementById(duckButtonId);
+      jumpButton.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        jumpButton.setPointerCapture(event.pointerId);
+        jumpButton.classList.add('is-pressed');
+        if (enabled()) jump(state.online ? localActor() : actor);
+      });
+      const releaseJump = event => {
+        event.preventDefault();
+        jumpButton.classList.remove('is-pressed');
+      };
+      jumpButton.addEventListener('pointerup', releaseJump);
+      jumpButton.addEventListener('pointercancel', releaseJump);
+      jumpButton.addEventListener('lostpointercapture', releaseJump);
+      const releaseDuck = event => {
+        event.preventDefault();
+        duckButton.classList.remove('is-pressed');
+        duck(state.online ? localActor() : actor, false);
+      };
+      duckButton.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        duckButton.setPointerCapture(event.pointerId);
+        duckButton.classList.add('is-pressed');
+        if (enabled()) duck(state.online ? localActor() : actor, true);
+      });
+      duckButton.addEventListener('pointerup', releaseDuck);
+      duckButton.addEventListener('pointercancel', releaseDuck);
+      duckButton.addEventListener('lostpointercapture', releaseDuck);
+    }
+
+    bindTouchControls('p1-jump', 'p1-duck', player);
+    bindTouchControls('p2-jump', 'p2-duck', opponent, () => state.coop && !state.ai);
+    const releaseAllDuckInputs = () => {
+      duck(player, false);
+      duck(opponent, false);
+    };
+    window.addEventListener('blur', releaseAllDuckInputs);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) releaseAllDuckInputs();
+    });
+    modeButton.addEventListener('click', toggleMode);
+    aiModeButton.addEventListener('click', toggleAI);
+    createRoomButton.addEventListener('click', () => connectOnline('create'));
+    joinRoomButton.addEventListener('click', () => connectOnline('join', roomCodeInput.value));
+    leaveRoomButton.addEventListener('click', leaveOnlineRoom);
+    window.addEventListener('resize', resize);
+    window.addEventListener('resize', detectDevice);
+    window.addEventListener('resize', isLandscapeBlocked);
+
+    loadSettings();
+    detectDevice();
+    isLandscapeBlocked();
+    if (customSkin) {
+      customSuit.value = customSkin.suit;
+      customAccent.value = customSkin.accent;
+      customAccessory.value = customSkin.accessory;
+    }
+    if (state.coins >= 1000000000) {
+      state.coins = 0;
+      localStorage.setItem('desert-dash-coins', '0');
+    }
+    renderSkins();
+    refreshChallenges();
+    leaveRoomButton.disabled = true;
+    resize();
+    reset();
+    worldPicker.classList.remove('hidden');
+    message.classList.add('hidden');
+    startRunButton.focus();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
