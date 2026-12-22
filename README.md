@@ -2,7 +2,7 @@
 
 An endless runner browser game with local/online co-op, AI opponents, dynamic biomes, weather effects, power-up boosts, and custom skins.
 
-**Play Live:** https://vercel.app
+**Play Live:** https://desert-dash-omega.vercel.app
 
 ## Game Modes
 
